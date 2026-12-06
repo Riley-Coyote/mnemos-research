@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-005 · Developmental path dependence
 
 **Tests:** H-009 · **Algorithms:** ALG-013, -014 (diagnostics) · **Depends on:** G-04B sandbox

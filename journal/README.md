@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: index; written at filing
+---
+
 # Journal
 
 Research conversations, intuitions and discoveries. The place for what has not

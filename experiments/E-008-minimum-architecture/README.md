@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-008 · Minimum sufficient architecture
 
 **Tests:** H-006 · **Algorithms:** All · **Depends on:** E-001…E-007

@@ -38,7 +38,9 @@ None recorded yet.
 
 `[HYP]` Draft, to be fixed in a protocol before any data is collected.
 
-Refuted if no form of acquired abstraction reduces the difficulty or cost of compositional novel tasks relative to raw episodes, or if graph-based abstractions do no better than NL rules.
+Refuted if no form of acquired abstraction reduces the difficulty or cost of compositional novel tasks relative to raw episodes.
+
+Whether *graph-based* abstractions do better than natural-language rules or executable procedures is a separate question, recorded under Unresolved questions. A simpler representation succeeding supports H-011; it says only that the graph is not needed for it (H-006).
 
 ## Associated experiments
 
@@ -55,7 +57,9 @@ None recorded yet.
 ## Unresolved questions
 
 - How is 'composition' scored independently of the model's own judgement?
+- `[OQ]` Do graph-based abstractions outperform NL rules or executable procedures (E-003)? A separate claim from H-011, not a condition of it.
 
 ## Revision history
 
+- 2026-12-06 · Falsification no longer counts graph-vs-NL parity against H-011; graph superiority moved to an open question (Codex review on PR #13).
 - 2026-12-06 · Proposed in the [master directive](../journal/2026-12-06-master-directive.md) §6. Mechanism, alternatives, measurements and falsification draft written by Claude Code (claude-opus-5-5) at filing; all `[SPC]` or draft until challenged.

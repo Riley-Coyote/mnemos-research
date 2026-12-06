@@ -40,7 +40,9 @@ None recorded yet.
 
 `[HYP]` Draft, to be fixed in a protocol before any data is collected.
 
-Refuted if, after a scripted adaptation episode, the adapted behaviour is not observed in a later session on prompts that do not mention it at a rate above control, or decays to baseline within a preregistered number of sessions; or if simple procedural rule updates match graph adaptation.
+Refuted if, after a scripted adaptation episode, the adapted behaviour is not observed in a later session on prompts that do not mention it at a rate above control, or decays to baseline within a preregistered number of sessions.
+
+If simple procedural rule updates (ALG-017) match graph adaptation, that does not refute H-003; it says the graph is not needed for it (H-006, E-008).
 
 ## Associated experiments
 
@@ -60,5 +62,6 @@ None recorded yet.
 
 ## Revision history
 
+- 2026-12-06 · Removed parity with procedural rule updates as a refutation; recorded as a minimality finding instead (same reasoning as the Codex review of H-011 on PR #13).
 - 2026-12-06 · Sections expanded to the directive's list (§6); definition restated in the directive's words. The founding plan's wording was: *Semantic plasticity can produce durable behavioral adaptation.* By Claude Code (claude-opus-5-5).
 - 2026-12-06 · Proposed in the founding plan ([journal](../journal/2026-12-06-founding-plan-astra.md)). Mechanism, alternatives and falsification draft written by Claude Code at filing; all `[SPC]` or draft until challenged.

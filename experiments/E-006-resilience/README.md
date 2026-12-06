@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-006 · Cognitive resilience
 
 **Tests:** H-010 · **Algorithms:** — · **Depends on:** E-001 environment; G-04B

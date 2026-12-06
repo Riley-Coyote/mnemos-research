@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-002 · Semantic plasticity
 
 **Tests:** H-003 · **Algorithms:** ALG-003, -004, -005, -017 · **Depends on:** G-04A (B) and G-03A (D) reports
