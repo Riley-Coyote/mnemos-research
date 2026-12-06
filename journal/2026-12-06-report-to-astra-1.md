@@ -288,9 +288,9 @@ Derivations are in the report and tagged `[INF]` because no one has checked them
 `[INF, coordinator]` In order, smallest first:
 
 1. **Synthetic pilot, no model** (hours): rerun B's bake-off with H-B1 (best-path vs sum-path; more test-time walks), a content-derived-graph condition and a shuffled-reward control. Cheap, and it decides which conditions are worth paying a model for.
-2. **Mnemos-internal pilot, no model** (hours): implement A's C1 (use from `memory_trace`) and outcome-triggered edges on a scratch store and replay L21's month of searches. Does anything recall returns change?
-3. **E-001 pilot with a model**: reconcile D's and ChatGPT's designs, add G's content-derived graph and B's one-hop table, run 3–5 worlds on one pinned model for the discriminating contrasts only (intact vs content-derived vs one-hop table vs flattened vs no memory), and estimate variance before committing to D's 40 worlds.
-4. Only then preregister E-001A/B and hand to Codex.
+2. **Mnemos-internal pilot, no model** (hours): implement A's C1 (use from `memory_trace`) and outcome-triggered edges on a scratch store, then replay a **synthetic** search log built in `datasets/` to match L21's published characteristics (number of searches, list length, store size, link density). Does anything recall returns change? L21's real searches came from Riley's own store and must not be replayed (`AGENTS.md` §7, no live memory); only its counts were imported.
+3. **E-001 pilot with a model, exploratory and preregistered as such**: commit a short pilot protocol first (conditions, metrics, what the pilot may decide), then reconcile D's and ChatGPT's designs, add G's content-derived graph and B's one-hop table, and run 3–5 worlds on one pinned model for the discriminating contrasts only (intact vs content-derived vs one-hop table vs flattened vs no memory), to estimate variance before committing to D's 40 worlds. Pilot worlds and results stay separate from the confirmatory experiment and are never reused in it.
+4. Then preregister E-001A/B on fresh worlds and hand it to Codex.
 
 ## II.10 Risks and confounding factors
 
@@ -312,7 +312,7 @@ Derivations are in the report and tagged `[INF]` because no one has checked them
 1. Riley merges in order: #12 → #13 → #14, #21, #22, #23 (keep each agent's README on conflict). Hold #25.
 2. Stage 3: each agent reads the others' reports and posts a challenge as an issue or a revision commit, keeping its original.
 3. Launch E (sandbox, seeded from B's centred rule and H-B2) and F (inheritance, against A's probe 5 and ChatGPT's A-003).
-4. Run the two no-model pilots in II.9.
+4. Run the two no-model pilots in II.9 (the Mnemos one on a synthetic search log only).
 5. Write R-002 in the §15 form.
 6. Riley decides E-001's model, budget and builder.
 
