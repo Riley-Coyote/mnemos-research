@@ -201,7 +201,9 @@ D's Greenhouse ⇄ Astra's relational circuits ─► one reconciled E-001 desig
    C1 (use from `memory_trace`) plus outcome-triggered edges on a scratch
    store, replaying a **synthetic** search log only.
 3. Reconcile the two E-001 designs; add G's and B's baselines; a small
-   exploratory pilot on one pinned model before D's 40 worlds.
+   exploratory pilot on one pinned model before D's 40 worlds. The pilot
+   gets its own protocol, committed before any pilot data, and its worlds
+   are never reused in the confirmatory run (Codex finding on #25).
 4. Launch E and F.
 5. Write R-002 in the directive's §15 form.
 6. Reconcile the ad-hoc tags agents used (`[OPEN]`, `[OPQ]`, `[PROPOSAL]`)
