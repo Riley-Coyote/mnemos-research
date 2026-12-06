@@ -15,15 +15,23 @@ Read-only audit of `Riley-Coyote/mnemos-mcp` at **`c54faa8`** (0.7.0 plus one do
 
 **Visual map:** [`map.md`](map.md) (schematic as SVG: [`../../assets/A-001-learning-map.svg`](../../assets/A-001-learning-map.svg)); the full illustrated page is [`learning-map.html`](learning-map.html).
 
-| file | deliverable |
+| file | deliverable (Agent A list in the master directive §7) |
 | --- | --- |
-| [`map.md`](map.md) | implementation-grounded architectural map, closed and open loops |
-| [`audit.md`](audit.md) | lifecycle audit with file and symbol references; answers to Q1–Q8; probes; competing explanations; constants |
+| [`map.md`](map.md) | implementation-grounded architectural map; closed and open loops |
+| [`lifecycle.md`](lifecycle.md) | complete memory lifecycle, birth to archive |
+| [`audit.md`](audit.md) | detailed audit with file and symbol references; answers to Q1–Q8; probes 1–4; competing explanations; constants |
+| [`inventory.md`](inventory.md) | inventory of graph state and persistent developmental variables, in and outside the store |
+| [`migration.md`](migration.md) | what's preserved in model migration, export and import (probe 5) |
+| [`identity-and-continuity.md`](identity-and-continuity.md) | identity and behavioural continuity mechanisms; hypomnema; functional memory (retired) |
 | [`capability-matrix.md`](capability-matrix.md) | implemented / partial / off / absent / unverified |
-| [`candidate-mechanisms.md`](candidate-mechanisms.md) | minimal learning mechanisms C0–C3 |
-| [`experiments.md`](experiments.md) | proposed experiments and falsification criteria |
-| [`open-questions.md`](open-questions.md) | open questions and risks |
-| [`probes/`](probes/) | the probe scripts; `probes/run_all.sh` reruns all four on fresh throwaway stores |
+| [`candidate-mechanisms.md`](candidate-mechanisms.md) | candidate minimal changes for system-level learning (C0–C3) |
+| [`failure-modes.md`](failure-modes.md) | existing failure modes (F1–F12) and architectural constraints |
+| [`hypotheses-from-code.md`](hypotheses-from-code.md) | testable hypotheses derived from the implementation (AH-1…AH-10) |
+| [`experiments.md`](experiments.md) | proposed experiments (X-1…X-9) and falsification criteria |
+| [`open-questions.md`](open-questions.md) | open questions and risks of the proposals |
+| [`probes/`](probes/) | the probe scripts; `probes/run_all.sh` reruns all five on fresh throwaway stores |
+
+**Scope check against the directive's Agent A list.** Functional memory, hypomnema → `identity-and-continuity.md` §3–4. Engrams, graph, node and edge semantics, retrieval and activation, strength, stability, accessibility → `audit.md` §4, `inventory.md`. Beliefs and evidence → `audit.md` §4.8, `identity-and-continuity.md`. Formation, modification, consolidation, forgetting and decay → `lifecycle.md`. Feedback → `audit.md` §1, `failure-modes.md` F1. Export and import, model migration → `migration.md`. Identity and behavioural continuity → `identity-and-continuity.md`. Only the §7 Agent A text of the master directive was read for this, not the other sections.
 
 **Blinding.** `blind: no`. I was given the founding plan and H-001…H-008 with the assignment, so this is not one of the independent reviews the charter asks for. An agent that hasn't seen the hypotheses should repeat the audit from the code alone.
 

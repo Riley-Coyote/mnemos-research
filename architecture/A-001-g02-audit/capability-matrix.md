@@ -42,3 +42,11 @@ Legend: **I** implemented and on by default · **P** partial (exists but gated, 
 | cross-model portability of *function* | **U** | — | voice shifts to guest; untested |
 | protection against runaway reinforcement | **I** | session claim, 15-link cap | |
 | isolation of experiments from live stores | **I** (by convention) | scratch `HOME`, lab copies | lab practice is good; keep it |
+| offline rehearsal (quiet hours: the agent works through its fading memories, ideas, beliefs) | **O** (off since 0.7.0; Claude Code only) | `life.py`, `_dream_material` | the agent's own session, walled in |
+| usage-driven promotion (note → memory) | **I** (rare) | `_promote_candidates` | revision + recall in ≥ 2 sessions: closer to "use" than exposure |
+| developmental continuity across model **versions** | **I** | `model_line`, `same_mind` | `[OBS] (run)` probe 5 |
+| developmental continuity across model **lines** (beliefs, impacts in the wake) | **A** by design | `_beliefs_for`, `_changing`, `reader_voice` | `[OBS] (run)` probe 5; see [migration.md](migration.md) |
+| graph export in a neutral format | **A** | — | only SQLite backup; `mnemos export` is lossy, one-way |
+| identity model feeding behaviour | **A** | `run_identity_pass`, `identity_diff.py` | computed or manual; not read by the wake |
+| functional memory (working set) | retired on the default path | `mnemos_functional_*` | 9d22fc9 |
+

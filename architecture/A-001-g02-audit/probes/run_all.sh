@@ -24,3 +24,6 @@ from mnemos.simple_runtime import MnemosRuntime
 c = sqlite3.connect(str(MnemosRuntime(agent_id='probe').db_path))
 print('links by relation:', c.execute('select relation, formed_by, count(*) from connections group by 1,2').fetchall())
 print('memories whose encoding context names the session:', c.execute(\"select count(*) from engrams where encoding_context like '%sess-A%'\").fetchone()[0])"
+echo "== probe 5: what a reader of another model line wakes with"
+export HOME="$(mktemp -d)"
+"$py" -I "$here/migrate.py" | tail -4

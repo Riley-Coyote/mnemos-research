@@ -19,7 +19,7 @@ Tags follow [AGENTS.md §1](../../AGENTS.md). `[OBS]` alone is read in the code 
 - Q-1 Does the graph's influence grow with store age, or stay at L21's level? (L21 was one store, one month.)
 - Q-2 What is the right unit of "use"? Citation, recall-by-id, a judge's verdict, task success? Each biases C1 differently.
 - Q-3 Should edge depression run on lived time or on *opportunities* (cues where both endpoints could have co-fired)?
-- Q-4 Does meaning search (absent from my probes) change the redundancy picture in E-001b?
+- Q-4 Does meaning search (absent from my probes) change the redundancy picture in X-7?
 - Q-5 How much of the wake's value is ordering and voice versus content? (Wake-check reports, if any were saved, would help; none found per project memory.)
 - Q-6 Is the stability ratchet (degree → stability → 1.0) intended? It makes shown-and-linked memories effectively permanent within a month at the Mac's cycle rate.
 

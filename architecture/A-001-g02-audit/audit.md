@@ -89,18 +89,21 @@ Then: `_promote_candidates` (note revised by the agent and recalled in >1 sessio
 ### Q3 · What is encoded in graph organization independently of content?
 `[OBS]` Per edge: endpoints, relation (in default effectively one of {`co_activated`, `distilled_into`}), strength, `formed_by` (encoding / consolidation / retrieval / reflection, i.e. *how* the association arose), `formed_at`. Per node, from topology: degree (→ decay resistance and stability growth), lesson membership, identity profile.
 `[INF]` The content-independent information is therefore **(a) a co-exposure history** (which memories were shown together, how many sessions, and when) and **(b) an abstraction map** (which episodes a lesson stands for). (a) is mostly redundant with content similarity, because the things shown together were chosen *by* content similarity. So the graph largely re-encodes the retriever's own past choices. (b) is genuinely non-redundant: the agent chose the grouping. `formed_by` is an unused provenance signal that could separate learned associations from lexical ones.
-`[HYP]` The non-redundant part of graph structure is concentrated in `distilled_into` and in `co_activated` edges between memories with **low** content similarity (associations the retriever would not have made from words or meaning alone). That subset is measurable today ([experiments.md](experiments.md), E-001b).
+`[HYP]` The non-redundant part of graph structure is concentrated in `distilled_into` and in `co_activated` edges between memories with **low** content similarity (associations the retriever would not have made from words or meaning alone). That subset is measurable today ([experiments.md](experiments.md), X-7).
 
 ### Q4 · What survives export and migration between models?
-| property | survives a model change (same store) | survives a store copy to a new machine | survives an embedding-model change |
-|---|---|---|---|
-| content, impacts, lessons, beliefs, standing | ✓ | ✓ | ✓ |
-| edges, strengths, states, lived days | ✓ | ✓ | ✓ (edges); meaning neighbours re-derived |
-| first-person ownership in the wake | ✗ by design: guest voice unless same model line | ✓ | ✓ |
-| per-session reinforcement claims | n/a | ✓ (stale) | ✓ |
-| meaning-found links at the same thresholds | ✓ | ✓ | **unverified**, likely partial |
-| cue behaviour | ✓ | needs embeddings extra + hook | changes |
-`[INF]` Structure survives migration mechanically. Whether it *functions* the same under another model is untested, and the voice change is a confound.
+*Corrected 2026-12-06 after probe 5; the first version of this table said beliefs and impacts survive a model change. They survive in the store, but a reader of another model line doesn't wake with them.* Full treatment: [migration.md](migration.md).
+
+| property | new version, same line | other line, same store | store copied to a new machine | new embedding model |
+|---|---|---|---|---|
+| content, lessons (found by recall and cue) | ✓ | ✓ | ✓ | ✓ re-embedded |
+| beliefs and impact lines **in the wake** | ✓ | ✗ not shown `[OBS] (run)` | ✓ | ✓ |
+| standing marks in the wake, handoff | ✓ | ✓ (handoff labelled a colleague's) | ✓ | ✓ |
+| links, node numbers, states, lived days | ✓ | ✓ | ✓ | ✓ stored; meaning-found links may differ (unverified) |
+| first-person ownership in the wake | ✓ | ✗ by design: guest voice | ✓ | ✓ |
+| cue | ✓ | ✓ | needs the embeddings extra and the hook | changes |
+
+`[INF]` Structure survives migration mechanically. The developmental products the agent authored (beliefs, impacts) are handed back only to the same model line.
 
 ### Q5 · Latent developmental mechanisms that coupling could release
 Ranked by expected value per line of change `[INF]`/`[HYP]`:
