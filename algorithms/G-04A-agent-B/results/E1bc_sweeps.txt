@@ -1,0 +1,8 @@
+p_wrong 0.0 {'graph + growth': np.float64(0.71), 'episodic kNN (1-hop exp)': np.float64(0.94), 'Seed Kernel v0.1': np.float64(0.35), 'centred kernel': np.float64(0.78), 'centred, no reward': np.float64(0.73)}
+p_wrong 0.3 {'graph + growth': np.float64(0.69), 'episodic kNN (1-hop exp)': np.float64(0.93), 'Seed Kernel v0.1': np.float64(0.38), 'centred kernel': np.float64(0.65), 'centred, no reward': np.float64(0.62)}
+p_wrong 0.5 {'graph + growth': np.float64(0.63), 'episodic kNN (1-hop exp)': np.float64(0.93), 'Seed Kernel v0.1': np.float64(0.25), 'centred kernel': np.float64(0.57), 'centred, no reward': np.float64(0.54)}
+p_wrong 0.7 {'graph + growth': np.float64(0.51), 'episodic kNN (1-hop exp)': np.float64(0.96), 'Seed Kernel v0.1': np.float64(0.27), 'centred kernel': np.float64(0.4), 'centred, no reward': np.float64(0.31)}
+sessions 12 {'graph + growth': np.float64(0.24), 'episodic kNN (1-hop exp)': np.float64(0.51), 'centred kernel': np.float64(0.27), 'centred + abstraction': np.float64(0.44)}
+sessions 24 {'graph + growth': np.float64(0.36), 'episodic kNN (1-hop exp)': np.float64(0.74), 'centred kernel': np.float64(0.36), 'centred + abstraction': np.float64(0.57)}
+sessions 48 {'graph + growth': np.float64(0.56), 'episodic kNN (1-hop exp)': np.float64(0.93), 'centred kernel': np.float64(0.52), 'centred + abstraction': np.float64(0.67)}
+sessions 150 {'graph + growth': np.float64(0.69), 'episodic kNN (1-hop exp)': np.float64(0.93), 'centred kernel': np.float64(0.65), 'centred + abstraction': np.float64(0.72)}
