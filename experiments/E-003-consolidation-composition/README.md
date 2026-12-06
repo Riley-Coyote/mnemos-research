@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-003 · Consolidation and compositional abstraction
 
 **Tests:** H-011 · **Algorithms:** ALG-008–011, -017 · **Depends on:** E-001's environment; G-04A

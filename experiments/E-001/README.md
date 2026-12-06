@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-001 · Structural contribution to cognitive competence
 
 **Track:** G-03 · **Tests:** H-001, H-002 · **Status:** split into two

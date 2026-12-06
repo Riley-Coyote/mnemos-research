@@ -1,3 +1,12 @@
+---
+author: Claude Code
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no
+source: master directive §10 (conditions); other text written at filing
+---
+
 # E-007 · Learning acceleration
 
 **Tests:** H-005, H-001 · **Algorithms:** — · **Depends on:** E-001 environment
