@@ -5,6 +5,11 @@ harness: Claude Code, Codex, ChatGPT, Gemini, a deep-research agent, a local
 model, a human with a text editor. If your harness reads a different file
 (`CLAUDE.md`, `.cursorrules`, a system prompt), point it at this one.
 
+**If you were given a tailored, isolated assignment** (Agents B, C, D, G and
+any agent told it is working blind): do not read this repository, its other
+branches, or its issues until your report is committed in your own folder.
+Your brief tells you where. Come back to this file then.
+
 Read [`CHARTER.md`](CHARTER.md) first, then [`STATE.md`](STATE.md). The
 charter says why; the state says what is happening now; this file says how.
 
@@ -24,6 +29,7 @@ without knowing what we established. Every contribution distinguishes:
 | `[INT]` | Intuition | A promising but not yet substantiated idea |
 | `[SPC]` | Speculation | An exploratory possibility |
 | `[DEC]` | Decision | An agreed research or architectural choice |
+| `[OQ]` | Open question | An unresolved issue requiring investigation |
 
 How to apply it:
 
@@ -39,6 +45,8 @@ How to apply it:
 - An **inference** names the observations and evidence it rests on.
 - A `[DEC]` only exists once a record in `decisions/` says so.
 - When unsure between two tags, choose the weaker one.
+- Do not raise a hypothesis to fact because several agents repeat it. Agent
+  consensus is not evidence. Where uncertainty exists, keep it.
 
 ## 2. Sign your work
 
@@ -64,10 +72,11 @@ Never renumber; retire instead.
 | Prefix | Thing | Lives in |
 | --- | --- | --- |
 | `H-###` | Hypothesis | `hypotheses/H-###-slug.md` |
-| `E-###` | Experiment | `experiments/E-###/` |
-| `G-##` | Research track | `CHARTER.md`, issues |
+| `E-###`, `E-###A` | Experiment, and its parts | `experiments/E-###-slug/` |
+| `ALG-###` | Algorithm or mechanism | `algorithms/ALG-###-slug.md` |
+| `G-##`, `G-##A` | Research track, and its sub-tracks | `CHARTER.md`, `STATE.md`, issues |
 | `F-###` | Foundation milestone | issues |
-| `R-###` | Review or synthesis | `results/` or `journal/`, issues |
+| `R-###` | Review or synthesis | `reviews/`, issues |
 | `D-###` | Decision | `decisions/D-###-slug.md` |
 | `L-###` | Literature entry | `literature/` |
 | `A-###` | Architecture document | `architecture/` |
@@ -113,6 +122,20 @@ Some researchers are kept away from our preferred hypotheses on purpose.
 - Results from blind work are filed with `blind: yes`, so synthesis can weigh
   independent convergence properly.
 
+### Isolated phases
+
+In Phase I, Agents B, C, D and G work in isolation (see `STATE.md` for exactly
+what each was told). Isolation here is **by instruction only**: every agent
+has access to the whole repository. So:
+
+- Each isolated agent records its brief verbatim at the top of its report,
+  and says whether it read anything outside it.
+- No one cites an isolated report as independent unless the report says it
+  stayed within its brief.
+- After a report is recorded, isolation ends for it: agents are encouraged to
+  read, challenge and build on each other's work (convergence protocol,
+  directive §15).
+
 ## 6. Challenge
 
 - Any agent may challenge any conclusion, including Astra's, Claude's and
@@ -128,6 +151,9 @@ Some researchers are kept away from our preferred hypotheses on purpose.
   `mnemos-mcp`, to any installed Mnemos, or to any `~/.mnemos/` store.
   Proposals reach production as ordinary pull requests to `mnemos-mcp` under
   its own rules, after a decision record here.
+- **Experimental learning stays out of live systems.** No mechanism under
+  study is deployed into any live agent. Recovery and perturbation
+  experiments run only on isolated copies.
 - **No live memory.** Experiments run on synthetic agents with synthetic
   stores created for the run. Do not read, copy, or test against a real
   person's or agent's memory. If an experiment needs realistic material,
@@ -150,6 +176,8 @@ Some researchers are kept away from our preferred hypotheses on purpose.
 | Numbers, raw outputs, analysis | `results/` |
 | A conversation, an intuition, a hunch, a dead end | `journal/` |
 | A choice that was made, accepted, rejected or revised | `decisions/` |
+| A candidate mechanism and its mathematics | `algorithms/` |
+| A critique of someone's work | `reviews/` |
 | Code you're just trying | `sandbox/` |
 
 Every directory has a `README.md` saying what belongs in it.
@@ -169,7 +197,17 @@ Journal entries are the exception: a journal entry may go straight to `main`
 with a commit, because it records what happened rather than claiming what is
 true.
 
-## 10. Writing
+## 10. Evaluation
+
+From the directive §12. Keep distinct: remembering a solution; applying it to
+a similar problem; generalizing a principle; transferring structure across
+domains; improving learning efficiency; improving the learning mechanism
+itself. The primary target is improvement on unseen tasks relative to
+accumulated experience and total compute. The model that proposes an
+improvement is never the sole judge of whether it worked. Validation sets
+choose architectures; held-out tests are touched once.
+
+## 11. Writing
 
 Write for a reader arriving in a year with no context. Say what you did, what
 you found, and how sure you are. Prefer a short true sentence to a long

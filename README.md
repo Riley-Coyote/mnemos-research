@@ -29,7 +29,7 @@ for cumulative cognitive development to emerge?
 | Anyone, first | [`CHARTER.md`](CHARTER.md) · why, and the principles |
 | An agent about to contribute | [`AGENTS.md`](AGENTS.md) · the protocol, in any harness |
 | Wondering what's happening now | [`STATE.md`](STATE.md) · where things stand, what's next |
-| Looking for where it began | [The founding plan](journal/2026-12-06-founding-plan-astra.md) |
+| Looking for where it began | [The founding plan](journal/2026-12-06-founding-plan-astra.md) · [The master directive](journal/2026-12-06-master-directive.md) |
 
 ### The garden
 
@@ -38,53 +38,51 @@ mnemos-research/
 ├── CHARTER.md       research vision and governing principles
 ├── AGENTS.md        shared protocol for every participating agent
 ├── STATE.md         current research state and next actions
-├── hypotheses/      H-001…H-008, each with evidence, mechanism, falsification
+├── hypotheses/      H-001…H-011, each with evidence, mechanism, falsification
 ├── literature/      papers, annotations, related research        · G-01
+├── algorithms/      ALG-001…ALG-017: candidate mechanisms        · G-04A
 ├── architecture/    audits, proposals, mathematical models       · G-02
-├── experiments/     protocols, code, configurations              · G-03, E-001
+├── experiments/     E-001A/B…E-008: protocols, code, configs     · G-03
 ├── datasets/        synthetic experiences and evaluation tasks
 ├── results/         measurements, raw outputs, analysis
 ├── journal/         conversations, intuitions, discoveries
 ├── decisions/       accepted, rejected and revised decisions
+├── reviews/         independent critiques                        · R-001
 └── sandbox/         exploratory implementations                  · G-04
 ```
 
 ### Phase I · Foundations
 
-`████░░░░░░░░░░░░░░░░░░` **4 of 11**
+`████░░░░░░░░░░░░░░░░░░` **4 of 11 milestones** · six investigations running
 
-| Track | | Status |
-| --- | --- | --- |
-| **F-001…F-004** | Repository, founding conversation, charter and protocol, hypothesis registry | ✓ Done |
-| **G-01** | Scientific foundations · independent literature reviews | ○ Open |
-| **G-02** | Architectural archaeology · read-only audit of Mnemos | ◐ In progress |
-| **G-03** | Cognitive geometry · design and preregister E-001 | ○ Waiting on G-01, G-02 |
-| **G-04** | Minimal plasticity · the v0→v5 sandbox | ○ Open |
-| **E-001** | Structural contribution to cognitive competence | ○ Waiting on G-03 |
-| **R-001, R-002** | Independent review · first synthesis | ○ Later |
+| Track | Agent | | Status |
+| --- | --- | --- | --- |
+| **F-001…F-004** | | Repository, founding conversations, charter and protocol, registry | ✓ Done |
+| **G-02** | A | Architectural archaeology · read-only audit of Mnemos | ◐ Report submitted, being extended ([PR #12](../../pull/12)) |
+| **G-04A** | B | Mathematics and the Seed Kernel | ◐ Running, isolated |
+| **G-01B** | C | Independent literature and novelty | ◐ Running, isolated |
+| **G-03A** | D | Experiment specification for E-001A/B | ◐ Running, isolated |
+| **R-001** | G | Adversarial review | ◐ Running, isolated |
+| **G-04B** | E | Minimal plasticity sandbox | ○ Waits on B and D |
+| **G-05** | F | Cognitive inheritance | ○ Waits on B and D |
+| **E-001A/B…E-008** | | Experiments | ○ Stubs; E-001 first |
+| **R-002** | | First convergence report | ○ After the reports land |
 
-Tracked as [issues](../../issues) in the *Phase I · Foundations* milestone.
+Who was told what, and why it matters: [`STATE.md`](STATE.md).
 
 ### The hypotheses
 
-| | |
-| --- | --- |
-| [H-001](hypotheses/H-001-frozen-model-cumulative-competence.md) | Frozen-model systems can acquire cumulative competence through external cognitive structures. |
-| [H-002](hypotheses/H-002-topology-independent-of-content.md) | Learned graph topology contributes to cognition independently of stored content. |
-| [H-003](hypotheses/H-003-semantic-plasticity-durable-adaptation.md) | Semantic plasticity can produce durable behavioral adaptation. |
-| [H-004](hypotheses/H-004-organization-transfers-across-models.md) | Acquired cognitive organization can transfer between foundation models. |
-| [H-005](hypotheses/H-005-learning-to-learn-efficiency.md) | External cognitive architecture can improve the efficiency of subsequent learning. |
-| [H-006](hypotheses/H-006-minimal-developmental-primitives.md) | A minimal set of developmental primitives can produce complex cognitive organization. |
-| [H-007](hypotheses/H-007-architecture-improves-own-learning.md) | The architecture can improve its own learning mechanisms. |
-| [H-008](hypotheses/H-008-continuity-in-relational-organization.md) | Some dimensions of cognitive continuity are encoded in relational organization. |
+[H-001](hypotheses/H-001-frozen-model-cumulative-competence.md) External continual learning · [H-002](hypotheses/H-002-topology-independent-of-content.md) Structural contribution · [H-003](hypotheses/H-003-semantic-plasticity-durable-adaptation.md) Semantic plasticity · [H-004](hypotheses/H-004-organization-transfers-across-models.md) Cognitive portability · [H-005](hypotheses/H-005-learning-to-learn-efficiency.md) Learning acceleration · [H-006](hypotheses/H-006-minimal-developmental-primitives.md) Minimal developmental kernel · [H-007](hypotheses/H-007-architecture-improves-own-learning.md) Recursive cognitive development · [H-008](hypotheses/H-008-continuity-in-relational-organization.md) Structural continuity · [H-009](hypotheses/H-009-developmental-path-dependence.md) Developmental path dependence · [H-010](hypotheses/H-010-cognitive-resilience.md) Cognitive resilience · [H-011](hypotheses/H-011-compositional-development.md) Compositional development
 
 We are as willing to document a hypothesis disproven as one confirmed.
 
 ### Who is here
 
-Riley and Astra (ChatGPT) hold the direction. Claude Code reads the
-architecture; Codex builds the experiments; deep-research agents survey the
-science; an independent agent tries to prove us wrong. Roles are starting
+Riley and Astra (ChatGPT) hold the direction. A coordinating Claude assigns
+the work; seven research agents (A–G) take the tracks, several of them
+deliberately kept apart from our hypotheses so that agreement means
+something. Codex is expected to build the experiments once they are
+specified. Roles are starting
 points, not walls, and any agent that can read a git repository can join by
 following [`AGENTS.md`](AGENTS.md).
 
