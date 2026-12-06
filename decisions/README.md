@@ -1,0 +1,14 @@
+# Decisions
+
+Accepted, rejected and revised design decisions, as numbered records:
+`D-###-short-slug.md`. A `[DEC]` tag elsewhere must point to one of these.
+
+Each record: **Context** · **Decision** · **Alternatives considered** ·
+**Consequences** · **Status** (`proposed`, `accepted`, `rejected`,
+`superseded by D-###`) · **Decided by** · **Date**.
+
+Records are never deleted. A reversed decision is superseded by a new record.
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| [D-001](D-001-founding-structure.md) | Found the Garden Initiative in a private `mnemos-research` repository with this structure | accepted |
