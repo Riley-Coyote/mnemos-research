@@ -23,11 +23,11 @@ Read-only audit of `Riley-Coyote/mnemos-mcp` at **`c54faa8`** (0.7.0 plus one do
 | [`candidate-mechanisms.md`](candidate-mechanisms.md) | minimal learning mechanisms C0–C3 |
 | [`experiments.md`](experiments.md) | proposed experiments and falsification criteria |
 | [`open-questions.md`](open-questions.md) | open questions and risks |
-| [`probes/`](probes/) | the four scripts run against throwaway stores |
+| [`probes/`](probes/) | the probe scripts; `probes/run_all.sh` reruns all four on fresh throwaway stores |
 
 **Blinding.** `blind: no`. I was given the founding plan and H-001…H-008 with the assignment, so this is not one of the independent reviews the charter asks for. An agent that hasn't seen the hypotheses should repeat the audit from the code alone.
 
-**Boundaries kept (AGENTS.md §7).** No change to `mnemos-mcp`. Probes ran on scratch stores in `/tmp` with a separate `HOME`. I read four lab notebook entries on Riley's Mac (L05c, L06, L15, L21): published counts and tables about tests, not memory contents. I did not read any `~/.mnemos` store or the sealed question folder. Those entries live outside this repo; the numbers I quote are cited to them by name.
+**Boundaries kept (AGENTS.md §7).** No change to `mnemos-mcp`. Probes ran on scratch stores in `/tmp` with a separate `HOME`. I read four lab notebook entries on Riley's Mac (L05c, L06, L15, L21): published counts and tables about tests, not memory contents. I did not read any `~/.mnemos` store or the sealed question folder. The conditions and numbers used are preserved, counts only, in [`results/imported/mnemos-lab-L05c-L06-L15-L21.md`](../../results/imported/mnemos-lab-L05c-L06-L15-L21.md).
 
 ## How to read this
 

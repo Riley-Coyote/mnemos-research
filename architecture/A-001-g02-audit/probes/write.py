@@ -1,3 +1,5 @@
+# author: Claude Code | model: claude-opus-5-5 | harness: Claude Code (cloud) | date: 2026-12-06 | blind: no
+# A-001 (G-02) probe, for mnemos-mcp@c54faa8. Run only against a throwaway HOME (see run_all.sh); never a real ~/.mnemos.
 import os, json
 from mnemos.simple_runtime import MnemosRuntime
 rt = MnemosRuntime(agent_id="probe")

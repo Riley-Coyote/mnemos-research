@@ -42,7 +42,8 @@ reviewed):
 - `[OBS]` Edges only strengthen; nothing weakens them. A memory's `strength`
   is written but read by nothing that decides. Recall's score ignores all
   three node numbers.
-- `[EVD]` At defaults on a real store, links barely change results (lab L21),
+- `[EVD]` At defaults on a real store, links barely change results (lab L21,
+  [record](results/imported/mnemos-lab-L05c-L06-L15-L21.md)),
   which contradicts H-002 *as Mnemos stands*. Candidate couplings C1–C3 (use
   not exposure, two-sided edges, lessons first) are the proposed minimum.
 

@@ -194,9 +194,8 @@ One recall's co-activation clique was enough to bring four memories back on an u
 ```bash
 git -C mnemos-mcp checkout c54faa8
 python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -e mnemos-mcp
-export HOME=/tmp/probe/home MNEMOS_MAINTENANCE=inline
-# write.py: six captures with MnemosRuntime(agent_id="probe").capture(...)
-# read.py: CLAUDE_CODE_SESSION_ID=s1 → recall, then dump engrams/connections via sqlite3
-# rank.py / res.py: _recall_own(q, reinforce=False) before/after editing a copy of the store
+PYTHON=/tmp/venv/bin/python architecture/A-001-g02-audit/probes/run_all.sh
 ```
-The scripts are in [`probes/`](probes/).
+`run_all.sh` makes a fresh `HOME` with `mktemp -d` for probes 1–3 and another for probe 4. Probes 2 and 3 edit the runtime's own store (`db_path`), choose memories by their synthetic content, assert that each edit hit exactly one row, and restore the store afterwards. Re-run on 2026-12-06 after review: the same results as above, with different ids.
+
+Lab evidence cited here is preserved, counts only, in [`results/imported/mnemos-lab-L05c-L06-L15-L21.md`](../../results/imported/mnemos-lab-L05c-L06-L15-L21.md).
