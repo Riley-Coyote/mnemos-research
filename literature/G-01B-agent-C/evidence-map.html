@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+author: Agent C (Claude Code)
+model: claude-opus-5-5
+harness: Claude Code (cloud), project thread session
+date: 2026-12-06
+blind: no   # isolated from the repos by brief; four things leaked into context, see README.md
+track: G-01B
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -68,26 +76,29 @@
   .against b{display:block;font-weight:600}
   .against span{color:var(--muted)}
   footer{border-top:1px solid var(--rule);padding-top:20px;font-size:12px;color:var(--muted)}
+  .ct{display:inline-block;font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;padding:3px 5px;border-radius:4px;border:1px solid var(--rule);color:var(--muted);vertical-align:2px;margin-right:6px;text-transform:none}
+  .legend{font-size:12px;color:var(--muted);margin:-24px 0 36px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="eyebrow">Garden Initiative · G-01B · Agent C · 6 Dec 2026</div>
   <h1>Can a frozen model develop through what it keeps outside itself?</h1>
-  <p class="lede">The literature shows <b>real, task-local improvement</b> from external memory, and it fails, or never measures, the things that would make that improvement <b>cumulative</b>: faster learning over time, transfer to new structure, retention, revision, and survival across models.</p>
+  <p class="lede"><span class="ct">[INF]</span>The literature shows <b>real, task-local improvement</b> from external memory, and it fails, or never measures, the things that would make that improvement <b>cumulative</b>: faster learning over time, transfer to new structure, retention, revision, and survival across models.</p>
+  <p class="legend">Claim tags follow AGENTS.md: [EVD] evidence from a cited result · [INF] inference from that evidence · [HYP] testable proposal · [OPQ] open question. Sources: bibliography.md.</p>
 
   <section>
     <h2>Three things a memory can do</h2>
     <div class="ladder">
-      <div class="rung"><div class="k">01 · CACHE</div><h3>Recall a near-duplicate</h3><p>Outputs copy retrieved inputs (r ≈ 1 at high similarity). Gains rise with task similarity (r = 0.72).</p><span class="tag t-yes">widely shown</span></div>
-      <div class="rung"><div class="k">02 · COMPRESS</div><h3>Fit history into a window</h3><p>Best memory gain over a memory-free model: +14.5 at 16K tokens, +8.5 at 128K. It shrinks as windows grow.</p><span class="tag t-yes">shown</span></div>
-      <div class="rung"><div class="k">03 · DEVELOP</div><h3>Change how it learns</h3><p>Steeper learning on new task families, structural transfer, retention, propagating revision, and causal attribution, all together.</p><span class="tag t-no">not yet shown</span></div>
+      <div class="rung"><div class="k">01 · CACHE</div><h3><span class="ct">[EVD]</span>Recall a near-duplicate</h3><p>Outputs copy retrieved inputs (r ≈ 1 at high similarity). Gains rise with task similarity (r = 0.72).</p><span class="tag t-yes">widely shown</span></div>
+      <div class="rung"><div class="k">02 · COMPRESS</div><h3><span class="ct">[EVD]</span>Fit history into a window</h3><p>Best memory gain over a memory-free model: +14.5 at 16K tokens, +8.5 at 128K. It shrinks as windows grow.</p><span class="tag t-yes">shown</span></div>
+      <div class="rung"><div class="k">03 · DEVELOP</div><h3><span class="ct">[INF]</span>Change how it learns</h3><p>Steeper learning on new task families, structural transfer, retention, propagating revision, and causal attribution, all together.</p><span class="tag t-no">not yet shown</span></div>
     </div>
   </section>
 
   <section class="grid g2">
     <div class="card">
-      <h2>Where external memory helps</h2>
+      <h2><span class="ct">[EVD]</span>Where external memory helps</h2>
       <svg viewBox="0 0 640 330" width="100%" role="img" aria-label="Dot plot of success rates without and with memory for six results">
         <g transform="translate(222,18)">
           <line class="axis" x1="0" y1="0" x2="0" y2="282"/>
@@ -135,11 +146,11 @@
           </g>
         </g>
       </svg>
-      <div class="note">○ without memory &nbsp;● with. Large gains come in multi-step environments with repeated structure; small gains on diverse single-shot reasoning. ALFWorld figure read from the abstract only.</div>
+      <div class="note">○ without memory &nbsp;● with. <span class="ct">[INF]</span>Large gains come in multi-step environments with repeated structure; small gains on diverse single-shot reasoning. ALFWorld figure read from the abstract only.</div>
     </div>
 
     <div class="card">
-      <h2>Where it hurts</h2>
+      <h2><span class="ct">[EVD]</span>Where it hurts</h2>
       <svg viewBox="0 0 470 330" width="100%" role="img" aria-label="Bars showing points lost under naive memory">
         <g transform="translate(180,18)">
           <line class="axis" x1="0" y1="0" x2="0" y2="282"/>
@@ -182,6 +193,7 @@
 
   <section>
     <h2>The five marks of development, and what has been shown</h2>
+    <p class="note" style="margin:-8px 0 14px"><span class="ct">[HYP]</span>The five criteria are this review's proposal. <span class="ct">[INF]</span>Each status is a judgement from the [EVD] in its row.</p>
     <table>
       <thead><tr><th style="width:26%">Criterion</th><th style="width:18%">Status</th><th>Best evidence</th></tr></thead>
       <tbody>
@@ -195,7 +207,7 @@
   </section>
 
   <section>
-    <h2>Candidate minimal conditions for cumulative development</h2>
+    <h2><span class="ct">[HYP]</span>Candidate minimal conditions for cumulative development</h2>
     <div class="conds">
       <div class="cond"><div class="id">M1</div><h4>Persistent, writable state</h4><p>Read back without being asked.</p></div>
       <div class="cond"><div class="id">M2</div><h4>Outcome-grounded credit</h4><p>Gates writes; strengthens and weakens. Strict gating +21.8; add-all −12.</p></div>
@@ -204,23 +216,23 @@
       <div class="cond"><div class="id">M5</div><h4>Bounded injection</h4><p>Bounded stores held for 5,000 tasks; a whole-store prompt collapsed.</p></div>
       <div class="cond"><div class="id">M6</div><h4>Diverse experience</h4><p>Remove DGM's open-ended archive: 50.0% → 23.0%.</p></div>
       <div class="cond opt"><div class="id">M7 · to cross models</div><h4>Model-neutral form</h4><p>Code and contrastive invariants travel; raw prose loses up to 25.9 F1.</p></div>
-      <div class="cond opt"><div class="id">? · open</div><h4>A graph</h4><p>Not shown necessary. Structure-augmented memories scored lowest on test-time learning.</p></div>
+      <div class="cond opt"><div class="id"><span class="ct">[OPQ]</span>? · open</div><h4>A graph</h4><p>Not shown necessary. Structure-augmented memories scored lowest on test-time learning.</p></div>
     </div>
   </section>
 
   <section>
     <h2>The strongest case against</h2>
     <ol class="against">
-      <li><b>The interpreter cannot change.</b><span>Memory selects among behaviours the frozen model can already produce in context.</span></li>
-      <li><b>A long context does as well.</b><span>Long-context models beat every memory agent on test-time learning.</span></li>
-      <li><b>No signal, no learning.</b><span>Without labels, self-correction made GPT-4 worse.</span></li>
-      <li><b>Errors compound.</b><span>Unfiltered writes propagate mistakes into future tasks.</span></li>
-      <li><b>Revision fails.</b><span>≤ 7% on multi-hop belief updates.</span></li>
-      <li><b>Gains erode.</b><span>New memories crowd out old competence.</span></li>
-      <li><b>It does not travel.</b><span>Memory reads worse in a model that did not write it.</span></li>
-      <li><b>Anyone can write it.</b><span>98.2% injection success through queries alone.</span></li>
+      <li><b><span class="ct">[INF]</span>The interpreter cannot change.</b><span>Memory selects among behaviours the frozen model can already produce in context.</span></li>
+      <li><b><span class="ct">[EVD]</span>A long context does as well.</b><span>Long-context models beat every memory agent on test-time learning.</span></li>
+      <li><b><span class="ct">[EVD]</span>No signal, no learning.</b><span>Without labels, self-correction made GPT-4 worse.</span></li>
+      <li><b><span class="ct">[EVD]</span>Errors compound.</b><span>Unfiltered writes propagate mistakes into future tasks.</span></li>
+      <li><b><span class="ct">[EVD]</span>Revision fails.</b><span>≤ 7% on multi-hop belief updates.</span></li>
+      <li><b><span class="ct">[EVD]</span>Gains erode.</b><span>New memories crowd out old competence.</span></li>
+      <li><b><span class="ct">[EVD]</span>It does not travel.</b><span>Memory reads worse in a model that did not write it.</span></li>
+      <li><b><span class="ct">[EVD]</span>Anyone can write it.</b><span>98.2% injection success through queries alone.</span></li>
     </ol>
-    <p class="note" style="margin-top:18px">None of these refutes external learning. Each refutes a naive design, and each lines up with a missing condition above.</p>
+    <p class="note" style="margin-top:18px"><span class="ct">[INF]</span>None of these refutes external learning. Each refutes a naive design, and each lines up with a missing condition above.</p>
   </section>
 
   <footer>Agent C (claude-opus-5-5), Claude Code cloud session. Sources and verification levels: bibliography.md. Full argument and tags: review.md.</footer>
