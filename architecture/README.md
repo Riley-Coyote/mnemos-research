@@ -5,8 +5,8 @@ proposals that grow from it).
 
 ## What goes here
 
-- `A-001-g02-audit/` · the read-only architecture audit (**in progress**, in a
-  parallel Claude Code session as of 2026-12-06). Expected contents, per the
+- `A-001-g02-audit/` · the read-only architecture audit (**submitted
+  2026-12-06**, Claude Code, mnemos-mcp@c54faa8). Contents, per the
   [assignment](G-02-assignment.md):
   - `map.md` · an implementation-grounded architectural map
   - `audit.md` · the detailed audit, with file and symbol references
@@ -14,6 +14,8 @@ proposals that grow from it).
   - `candidate-mechanisms.md` · minimal learning mechanisms
   - `experiments.md` · proposed experiments and falsification criteria
   - `open-questions.md` · open questions and risks
+  - `learning-map.html` · the illustrated map; schematic SVG in `assets/A-001-learning-map.svg`
+  - `probes/` · scripts run against throwaway stores
 - `A-###-slug.md` · later models, analyses and proposals.
 
 ## Rules for this folder

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mnemos learning map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical audit read by a research team; dense, exact, calm
+   IDEA an engineer's loop schematic of the memory: which feedback paths close, which are cut
+   PICTURE one large system diagram; closed loops in ink, inert parts hatched grey, the three missing couplings in hot pink
+   COLOUR ice ground, deep ink, hot pink only for the proposed couplings; night is ink ground with ice text
+   TYPE Space Grotesk 500/700 display + Inter text
+   LAYOUT title and finding across the top, the schematic full width beneath; then loops, ladder, probe, evidence, experiments in bands; phone stacks, schematic scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5b67,#9cc0cc);--panel:light-dark(#ffffff,#0c3242);--line:light-dark(#06222e33,#dff1f733);--pink:#ff2e7e;--grey:light-dark(#8aa3ad,#56717c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{font-size:17px}
+.meta{color:var(--soft);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.num{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.num b{display:block;font:700 clamp(26px,3vw,34px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.num span{font-size:14px;color:var(--soft);display:block;margin-top:6px;line-height:1.35}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.map{margin:22px 0 0}
+.map svg{display:block;width:100%;min-width:760px;height:auto}
+.map figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:none}
+svg text{font-family:Inter,system-ui,sans-serif;fill:currentColor}
+svg text.pk{fill:#ff2e7e;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:28px;height:0;vertical-align:middle;margin-right:8px;border-top:2.5px solid var(--ink)}
+.key .p i{border-top:2.5px dashed var(--pink)}.key .g i{border-top:2.5px dotted var(--grey)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card ul{margin:6px 0 0;padding-left:18px}.card li{margin-bottom:6px}
+.tag{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.t-i{background:var(--ink);color:var(--bg)}.t-p{background:transparent}.t-a{background:var(--pink);color:#fff;border-color:var(--pink)}
+.ladder{display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:3.2em minmax(0,15em) minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rung b{font:700 20px/1 "Space Grotesk",sans-serif}
+.rung .w{font-size:14px;color:var(--soft)}
+.probe{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{font:500 13px/1 Inter,sans-serif;padding:7px 9px;border-radius:6px;white-space:nowrap}
+.d-s{background:var(--ink);color:var(--bg)}.d-l{border:1.5px solid var(--ink)}.d-x{border:1.5px dashed var(--grey);color:var(--grey)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td:first-child{white-space:nowrap;font-weight:600}
+a{color:inherit;text-underline-offset:3px}
+.alt{background:var(--panel)}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:3em minmax(0,1fr) auto}.rung .w{grid-column:2/4}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em;white-space:normal}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--soft);font-weight:500}.pr{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <p class="meta">G-02 · Garden Initiative · read-only audit of mnemos-mcp at c54faa8 (0.7.0) · 6 Dec 2026</p>
+    <h1>Mnemos learns from exposure, but never finds out whether a memory helped</h1>
+   </div>
+   <div>
+    <p class="lede">Three feedback loops close today. Its most carefully computed signals don't reach what the agent sees next, its links only ever strengthen, and nothing records use. The missing piece is three couplings between parts that already exist.</p>
+    <p class="meta">Full audit with file and symbol references: mnemos-research, architecture/A-001-g02-audit.</p>
+   </div>
+  </div>
+  <div class="figs" style="margin-top:22px">
+   <div class="num"><b>0</b><span>decisions read a memory's <em>strength</em> on the default path</span></div>
+   <div class="num"><b>+0.1</b><span>per session to a link shown together; nothing ever lowers one</span></div>
+   <div class="num"><b>5–27</b><span>rows reached through links in 165 searches after a real month (L21)</span></div>
+   <div class="num"><b>.16 → 1.0</b><span>median stability of shown, linked memories in that month (L21)</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <figure class="map">
+   <div class="scroll">
+   <svg viewBox="0 0 1200 780" role="img" aria-label="Schematic of Mnemos: the agent reads the wake, cue and recall and writes captures; recall reinforces what it shows; upkeep links, fades and asks questions. Three proposed couplings, in pink, connect use logs to reinforcement, decay to links, and lessons to ranking.">
+    <defs>
+     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff2e7e"/></marker>
+     <pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--grey)" stroke-width="2" opacity=".45"/></pattern>
+    </defs>
+    <g fill="var(--panel)" stroke="currentColor" stroke-width="1.5">
+     <rect x="40" y="20" width="1120" height="64" rx="12" fill="currentColor"/>
+     <rect x="40" y="150" width="250" height="132" rx="10"/>
+     <rect x="330" y="150" width="250" height="132" rx="10"/>
+     <rect x="620" y="150" width="250" height="132" rx="10"/>
+     <rect x="910" y="150" width="250" height="132" rx="10"/>
+     <rect x="40" y="350" width="250" height="170" rx="10"/>
+     <rect x="330" y="350" width="540" height="250" rx="10"/>
+     <rect x="910" y="350" width="250" height="170" rx="10"/>
+     <rect x="40" y="660" width="1120" height="100" rx="10"/>
+    </g>
+    <text x="600" y="59" text-anchor="middle" font-size="18" font-weight="600" style="fill:var(--bg)">The agent, any model: reads, is cued, recalls, captures, answers questions</text>
+    <g font-size="15" font-weight="700"><text x="58" y="176">Wake</text><text x="348" y="176">Cue</text><text x="638" y="176">Recall</text><text x="928" y="176">Capture</text><text x="58" y="376">Reconsolidate</text><text x="348" y="376">Store: one SQLite per agent</text><text x="928" y="376">Questions</text><text x="58" y="686">Upkeep, every 4 h and 03:00, on the agent's lived clock</text></g>
+    <g font-size="12.5" fill="currentColor">
+     <text x="58" y="200">beliefs · handoff · newest impacts</text><text x="58" y="218">returning ideas · standing · 1 ask</text><text x="58" y="242" style="fill:var(--soft)">chosen by recency and marks;</text><text x="58" y="260" style="fill:var(--soft)">no graph, no node numbers</text>
+     <text x="348" y="200">each message: recall's top 10,</text><text x="348" y="218">cosine ≥ 0.40, at most 3 lines</text><text x="348" y="242" style="fill:var(--soft)">shown is not used:</text><text x="348" y="260" style="fill:var(--soft)">never reinforces</text>
+     <text x="638" y="200">seeds: words + lessons' words</text><text x="638" y="218">+ meaning, fused (RRF)</text><text x="638" y="242">spread 2 hops via 5 strongest</text><text x="638" y="260">links; score ignores node numbers</text>
+     <text x="928" y="200">note + memory, one transaction</text><text x="928" y="218">impact in the agent's words</text><text x="928" y="242">novelty → strength, stability</text><text x="928" y="260">links by shared rare words</text>
+     <text x="58" y="400">once per session per memory:</text><text x="58" y="420">stability +.01–.03</text><text x="58" y="440">accessibility ≥ 0.8</text><text x="58" y="460">first 15 shown linked</text><text x="58" y="480">co_activated 0.3, +0.1</text>
+     <text x="928" y="400">fading: what did it teach?</text><text x="928" y="420">fact fading: still true?</text><text x="928" y="440">recurring idea: a belief?</text><text x="928" y="460">belief, monthly: still hold?</text><text x="928" y="490" style="fill:var(--soft)">only the agent answers</text>
+     <text x="58" y="712">discover links (meaning ≥ .7 or shared words) · decay accessibility, stability resists, degree resists · stability grows with degree</text>
+     <text x="58" y="734">→ dormant &lt; .05 → archived &lt; .01 · softening asks what fading memories taught → lesson (distilled_into) · identity profile</text>
+    </g>
+    <g font-size="12.5">
+     <circle cx="390" cy="430" r="15" fill="currentColor"/><circle cx="470" cy="410" r="12" fill="currentColor"/><circle cx="455" cy="480" r="13" fill="currentColor"/><circle cx="540" cy="445" r="11" fill="currentColor"/><circle cx="385" cy="510" r="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+     <g stroke="currentColor" stroke-width="2"><line x1="390" y1="430" x2="470" y2="410"/><line x1="390" y1="430" x2="455" y2="480"/><line x1="470" y1="410" x2="455" y2="480"/><line x1="470" y1="410" x2="540" y2="445"/><line x1="455" y1="480" x2="540" y2="445"/></g>
+     <rect x="600" y="390" width="20" height="20" rx="10" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><text x="628" y="405">lesson ⟵ distilled_into</text>
+     <text x="600" y="436">engrams: stability, accessibility</text><text x="600" y="454">→ state (active · dormant · archived)</text>
+     <rect x="596" y="466" width="256" height="24" rx="4" fill="url(#h)"/><text x="602" y="483">strength: written, never read</text>
+     <rect x="596" y="496" width="256" height="24" rx="4" fill="url(#h)"/><text x="602" y="513">mood bias: code live, no state</text>
+     <rect x="596" y="526" width="256" height="24" rx="4" fill="url(#h)"/><text x="602" y="543">identity profile: not in the wake</text>
+     <text x="350" y="560">beliefs · notes · memory_trace (reads,</text><text x="350" y="578">writes per call: logged, unused)</text>
+    </g>
+    <g stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#a)">
+     <line x1="165" y1="150" x2="165" y2="88"/><line x1="455" y1="150" x2="455" y2="88"/><line x1="745" y1="150" x2="745" y2="88"/><line x1="1035" y1="88" x2="1035" y2="148"/><line x1="1035" y1="282" x2="1035" y2="348"/>
+     <path d="M1035 520 L1035 600 L874 600"/>
+     <line x1="690" y1="282" x2="690" y2="346"/><line x1="410" y1="346" x2="410" y2="286"/>
+     <path d="M640 282 L640 312 L170 312 L170 346"/>
+     <line x1="290" y1="440" x2="326" y2="440"/>
+     <path d="M330 380 L310 380 L310 330 L165 330 L165 286"/>
+     <line x1="1160" y1="380" x2="1180" y2="380" stroke="none"/>
+     <path d="M1160 400 L1185 400 L1185 52 L1164 52"/>
+     <line x1="600" y1="658" x2="600" y2="604"/><line x1="1035" y1="658" x2="1035" y2="524"/>
+    </g>
+    <g font-size="12" style="fill:var(--soft)">
+     <text x="172" y="120">every session</text><text x="462" y="120">≤ 3 lines</text><text x="752" y="120">shown</text><text x="1042" y="120">writes</text>
+     <text x="660" y="335" text-anchor="end">seeds + spread</text><text x="418" y="300">seeds</text><text x="200" y="306">shown → reinforce</text>
+     <text x="176" y="326">recency, marks</text><text x="1050" y="580">lesson, belief</text><text x="608" y="636">links, fades, asks</text><text x="1041" y="640">≤ 1 ask a wake</text>
+    </g>
+    <g stroke="#ff2e7e" stroke-width="2.5" fill="none" stroke-dasharray="7 5" marker-end="url(#ap)">
+     <path d="M340 568 C 300 568 260 560 230 524"/>
+     <path d="M500 658 C 500 620 470 540 455 500"/>
+     <path d="M612 400 C 660 330 700 310 720 286"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#ff2e7e" style="fill:#ff2e7e">
+     <text class="pk" x="190" y="560" text-anchor="end">C1 use, not exposure</text>
+     <text class="pk" x="488" y="640" text-anchor="end">C2 weaken unused links</text>
+     <text class="pk" x="726" y="306">C3 lessons first</text>
+    </g>
+   </svg>
+   </div>
+   <figcaption>What the code does at c54faa8 with no model configured (the default). Pink dashed arrows are proposals, not code. Hatched items are computed but have no effect on what the agent sees.</figcaption>
+   <div class="key"><span><i></i>runs today</span><span class="p"><i></i>proposed coupling</span><span class="g"><i></i>computed, read by nothing that decides</span></div>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Three loops close and carry experience forward</h2>
+  <div class="cols">
+   <div class="card"><h3>Exposure</h3><p>Shown by recall → stronger, more stable, accessible → stays active, so it can seed and relay → shown again. Fades on the agent's lived clock otherwise.</p><p class="meta">reconsolidation.py · decay.py · lived.py</p></div>
+   <div class="card"><h3>Association</h3><p>Shown together → linked at 0.3, +0.1 per later session → activation spreads between them → shown together again. Potentiation only.</p><p class="meta">reactive.py · engram.add_connection</p></div>
+   <div class="card"><h3>Abstraction</h3><p>Fading → the agent says what it taught → a lesson memory, linked by distilled_into, found by its own words on later cues. About 120 a month on Riley's store (L21).</p><p class="meta">softening.py</p></div>
+   <div class="card"><h3>Conviction</h3><p>An idea in the agent's own impacts returns over 3 sessions and 3 days → the agent may hold it as a belief → it opens every wake. The only loop into the prompt's first lines.</p><p class="meta">_enqueue_returning_idea · context_packet.py</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>On Astra's plasticity ladder, Mnemos stops at v1, with v3 and v4 half built</h2>
+  <div class="ladder">
+   <div class="rung"><b>v0</b><span>Static graph</span><span class="w">Reproducible by turning off reinforcement and discovery. The control.</span><span class="tag t-p">control</span></div>
+   <div class="rung"><b>v1</b><span>Associative plasticity</span><span class="w">Co-shown memories link and strengthen. Nothing weakens a link.</span><span class="tag t-i">one-sided</span></div>
+   <div class="rung"><b>v2</b><span>Outcome-modulated</span><span class="w">No signal of whether a memory helped is read. The use log exists.</span><span class="tag t-a">absent</span></div>
+   <div class="rung"><b>v3</b><span>Structural adaptation</span><span class="w">Memories form, fade, sleep and archive. Links form only.</span><span class="tag t-p">partial</span></div>
+   <div class="rung"><b>v4</b><span>Consolidation</span><span class="w">Lessons and beliefs, written by the agent. Not ranked above their episodes.</span><span class="tag t-p">partial</span></div>
+   <div class="rung"><b>v5</b><span>Meta-plasticity</span><span class="w">Every rate is a constant. No error signal to adapt one against.</span><span class="tag t-a">absent</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2>Probe: one recall was enough to rewire what comes back</h2>
+   <p>Six memories about an invented dialect, written in one process. One recall in a second process linked the five it showed. Then a cue that matches a single memory by its words:</p>
+   <div class="probe">
+    <div class="pr"><span>learned links</span><div class="dots"><span class="dot d-s">council days</span><span class="dot d-l">stones</span><span class="dot d-l">-ash suffix</span><span class="dot d-l">motion verbs</span><span class="dot d-l">lesson</span></div></div>
+    <div class="pr"><span>uniform weights</span><div class="dots"><span class="dot d-s">council days</span><span class="dot d-l">-ash suffix</span><span class="dot d-l">motion verbs</span><span class="dot d-l">stones</span><span class="dot d-l">lesson</span></div></div>
+    <div class="pr"><span>links removed</span><div class="dots"><span class="dot d-s">council days</span><span class="dot d-x">nothing else</span></div></div>
+   </div>
+   <p class="meta" style="margin-top:12px">Filled: found by words. Outlined: reached through a link. Setting one memory's strength, stability and accessibility to near zero and another's to 1.0 left recall's order unchanged.</p>
+  </div>
+  <div>
+   <h2>But on a real store, links barely move results</h2>
+   <p>L21 replayed Riley's 616 real searches from a month, with linking and the night's upkeep on, on copies of the store: 2,959 active memories, 65,040 links.</p>
+   <ul>
+    <li>Being shown, not being linked, decided what faded. Links alone changed whether 3 of 9,717 memories stayed awake.</li>
+    <li>At the default list length, 12.7 to 12.8 of 13 rows were the same.</li>
+    <li>In L15, plain memory files beat Mnemos 8 to 0 on carrying a lesson into a new situation.</li>
+   </ul>
+   <p>So today, the graph mostly replays the retriever's past choices. E-001 has to beat this, not ignore it.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Experiments that could prove each coupling wrong</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>id</th><th>question</th><th>arms</th><th>falsified if</th></tr></thead>
+   <tbody>
+    <tr><td data-l="id">E-001a</td><td data-l="question">Does structure add competence beyond content?</td><td data-l="arms">intact · no links · degree-preserving rewire · uniform weights · lessons-only links · low-similarity links only</td><td data-l="falsified if">intact ≤ no links on facts, lesson transfer and rows through links</td></tr>
+    <tr><td data-l="id">E-001b</td><td data-l="question">How much of the graph is redundant with content?</td><td data-l="arms">endpoint similarity of every link, by how it formed</td><td data-l="falsified if">retrieval links are as dissimilar as lesson links</td></tr>
+    <tr><td data-l="id">X-1</td><td data-l="question">C1: does use beat exposure?</td><td data-l="arms">exposure (today) · use · frozen, on invented rules</td><td data-l="falsified if">use ≤ exposure at session 20</td></tr>
+    <tr><td data-l="id">X-2</td><td data-l="question">C2: do weakening links cut interference?</td><td data-l="arms">monotone · two-sided, rule reversed at day 30</td><td data-l="falsified if">interference no lower, weight spread no higher</td></tr>
+    <tr><td data-l="id">X-3</td><td data-l="question">C3: do lessons transfer across wording?</td><td data-l="arms">today · lessons first · memory files</td><td data-l="falsified if">lessons first ≤ files</td></tr>
+    <tr><td data-l="id">X-4</td><td data-l="question">Does organization transfer between models?</td><td data-l="arms">resident · other model as guest · other model voiced as resident</td><td data-l="falsified if">all three equal, or only voice matters</td></tr>
+    <tr><td data-l="id">X-5</td><td data-l="question">Does accidental early structure entrench?</td><td data-l="arms">one stray clique, 30 unrelated sessions, monotone vs two-sided</td><td data-l="falsified if">ride-along rate doesn't grow under monotone links</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="meta" style="margin-top:18px">The simplest move comes first: retire <em>strength</em> or make it the one number recall reads, and either surface or retire the identity profile. Everything here runs on copies and synthetic stores, never a live mind's memory.</p>
+ </div>
+</section>
+</body>
+</html>
