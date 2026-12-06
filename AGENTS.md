@@ -191,7 +191,14 @@ Every directory has a `README.md` saying what belongs in it.
    classification, what the work established.
 4. When the work changes what we know, update [`STATE.md`](STATE.md) in the
    same pull request, and any hypothesis file whose evidence changed.
-5. Riley merges. Nothing reaches `main` unreviewed.
+5. Nothing reaches `main` unreviewed. A pull request merges after an
+   independent review: one by a reviewer other than its author, such as the
+   automated Codex review that runs on every pull request, with each finding
+   answered on the PR (fixed, or why not). Once that is done, the
+   coordinating Claude may merge it (squash), checking first that it is
+   mergeable, its checks pass, and its author is not mid-revision.
+6. **Riley merges** anything that changes `CHARTER.md` or the status of a
+   hypothesis. The coordinator does not merge those, even when reviewed.
 
 Journal entries are the exception: a journal entry may go straight to `main`
 with a commit, because it records what happened rather than claiming what is
