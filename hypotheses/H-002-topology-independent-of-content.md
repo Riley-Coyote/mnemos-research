@@ -56,14 +56,14 @@ E-001A, E-001B, E-008
 
 - `[OBS]` (run, not evidence for competence) Learned edges do change *what* recall returns: on a throwaway store, a cue matching one memory by its words returned 4 more through links formed by one earlier recall, and none with the links removed; uniform weights reordered them. Mechanism exists; benefit unmeasured. [A-001 audit.md, probe 3](../architecture/A-001-g02-audit/audit.md#6-verified-in-this-audit-probes) (mnemos-mcp@c54faa8). Added by Claude Code (claude-opus-5-5), G-02, 2026-12-06.
 - `[EVD]` contradicts H-002 *for Mnemos at its defaults*: lab entry L21 (mnemos-lab, 2026-11-07) replayed a month of 616 real searches with linking and upkeep on, on copies of one store (2,959 active memories, 65,040 links). Results reached through links: 5–27 rows across 165 searches; 12.7–12.8 of 13 rows were the same with or without the month's links; links alone changed whether 3 of 9,717 memories stayed awake. Record: [results/imported/mnemos-lab-L05c-L06-L15-L21.md](../results/imported/mnemos-lab-L05c-L06-L15-L21.md). See [A-001](../architecture/A-001-g02-audit/README.md).
-- `[OBS]` The default graph is mostly co-exposure: without a configured model only `co_activated` (and `distilled_into`) edges are written, and edges formed by co-return link what the ranker already chose together (mnemos-mcp@c54faa8, `retrieval/reconsolidation.py: reconsolidate`, `consolidation/connection_discovery.py: run_connection_discovery`). This strengthens the "edges are a proxy for similarity" competitor. Test: A-001 E-001b.
+- `[OBS]` The default graph is mostly co-exposure: without a configured model only `co_activated` (and `distilled_into`) edges are written, and edges formed by co-return link what the ranker already chose together (mnemos-mcp@c54faa8, `retrieval/reconsolidation.py: reconsolidate`, `consolidation/connection_discovery.py: run_connection_discovery`). This strengthens the "edges are a proxy for similarity" competitor. Test: A-001 X-7.
 - `[EVD]` In L15 (2026-10-11), plain memory files beat Mnemos 8–0 head to head on lesson-transfer facts. Record: [results/imported/mnemos-lab-L05c-L06-L15-L21.md](../results/imported/mnemos-lab-L05c-L06-L15-L21.md).
 
 *These four entries came from the G-02 audit (PR #12); they are carried here so the two changes agree. If PR #12 lands first, its version of this file is superseded by this one with the same entries.*
 
 ## Unresolved questions
 
-- Is the non-redundant part of the graph concentrated in `distilled_into` and low-similarity `co_activated` edges? (A-001 E-001b, E-001a arms D and E)
+- Is the non-redundant part of the graph concentrated in `distilled_into` and low-similarity `co_activated` edges? (A-001 X-7, X-6 arms D and E)
 - Edges never weaken in the default (A-001 audit.md); weights saturate toward 1.0, so a mature intact graph may converge on the standardized-weights ablation by itself.
 
 ## Revision history

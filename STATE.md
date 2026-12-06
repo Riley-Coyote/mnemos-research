@@ -75,7 +75,7 @@ report and says whether it stayed within it.
 
 | Agent | Track | Status | Told (in a condensed brief from the coordinator, not the directive's text) | Not told | Report lands in |
 | --- | --- | --- | --- | --- | --- |
-| **A** · Architectural archaeology | G-02 | ◐ Report submitted ([PR #12](../../pull/12)); being extended to the directive's §7 list | The founding plan, H-001…H-008, the G-02 assignment; now the §7 Agent A brief | — (**not blind**: has seen the hypotheses; the audit says so itself) | `architecture/A-001-g02-audit/` |
+| **A** · Architectural archaeology | G-02 | ◐ Report submitted ([PR #12](../../pull/12)); extended to the directive's §7 scope (commit 0d9bd98) | The founding plan, H-001…H-008, the G-02 assignment; then only the directive's §7 Agent A section | — (**not blind**: has seen the hypotheses; the audit says so itself) | `architecture/A-001-g02-audit/` |
 | **B** · Mathematics and the Seed Kernel | G-04A | ◐ Running, isolated | The two research questions; the candidate mechanisms; **Seed Kernel v0.1 equations verbatim**; the 12 research questions and the deliverables | Mnemos code, the audit, hypotheses | `algorithms/G-04A-agent-B/` |
 | **C** · Independent literature and novelty | G-01B | ◐ Running, isolated | The two research questions; the five territories (condensed); a one-paragraph description of a persistent, model-external cognitive architecture | Bibliography, seed papers, Seed Kernel, audit, hypotheses | `literature/G-01B-agent-C/` |
 | **D** · Experiment specification | G-03A | ◐ Running, isolated | Environment requirements; evaluation dimensions; the six-level achievement distinction; the confounds; E-001A/B with the nine conditions | Audit, hypotheses | `experiments/G-03A-agent-D/` |
@@ -128,9 +128,8 @@ G (R-001) ──┘
 - PR #12 and this PR both change `hypotheses/H-002…`. This PR carries the
   audit's H-002 entries over unchanged, so the conflict resolves by keeping
   this PR's version. Merge #12 first.
-- Naming collision: the audit's own proposed experiments are called
-  `E-001a`/`E-001b`, which differ from the directive's E-001A/E-001B. The
-  audit thread has been asked to rename them.
+- Resolved: the audit renamed its proposed experiments `E-001a`/`E-001b` to
+  X-6/X-7, so they no longer clash with E-001A/E-001B.
 
 ## Decisions outstanding (Riley)
 

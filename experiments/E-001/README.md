@@ -32,6 +32,7 @@ Transfer) is superseded by this list; its Transfer arm moves to E-004.
 
 ## Naming note
 
-The G-02 audit (PR #12) proposes its own experiments named `E-001a` and
-`E-001b` in `architecture/A-001-g02-audit/experiments.md`. Those are proposals
-inside the audit, not these. The audit thread has been asked to rename them.
+The G-02 audit proposed its own experiments, once named `E-001a`/`E-001b`; it
+renamed them X-6 and X-7 (`architecture/A-001-g02-audit/experiments.md`) to
+avoid clashing with E-001A/E-001B here. X-6 and X-7 are good candidate arms
+for E-001A and E-001B respectively.
