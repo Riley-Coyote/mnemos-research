@@ -85,9 +85,11 @@ No learning claim has been tested with a real model. What stands:
   from experience-created edges; reward plasticity was not established
   (+0.03, within noise); abstraction hubs were the clearest add-on
   (+0.07…+0.21).
-- `[EVD]` **External memory gives real but local gains; cumulative
-  development (D1–D5 together) has never been shown**; a graph has not been
-  shown necessary (C, numbers checked against full text for 22 sources).
+- `[EVD]` **External memory gives real but local gains** (C, numbers checked
+  against full text for 22 sources). Of the papers C read in full, **none
+  reports cumulative development** (D1–D5 together), and none shows a graph
+  necessary. `[INF]` That this holds for the wider literature is C's
+  inference, not something the review measured.
 - `[INF]` **H-002 is the hypothesis the program hangs on and the one most
   likely to fail**; without the right controls most hypotheses will come back
   positive for reasons unrelated to learning (G).
