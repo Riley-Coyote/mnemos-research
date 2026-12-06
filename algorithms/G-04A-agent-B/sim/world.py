@@ -1,3 +1,8 @@
+# author: Claude Code (agent B, track G-04A)
+# model: claude-opus-5-5
+# harness: Claude Code (cloud)
+# date: 2026-12-06
+# blind: yes
 """Synthetic world for G-04A agent B (blind track).
 
 A frozen "foundation model" is stood in for by fixed random embeddings.
@@ -78,20 +83,24 @@ def make_world(rng, regime="R2", n_clusters=6, cues_per=8, n_distract=30,
                  W0, cooc, N)
 
 
-def reveal(rng, world, cue, p_wrong=0.3, p_popular=0.5):
+def reveal(u1, u2, world, cue, p_wrong=0.3, p_popular=0.5):
     """After a failure the outcome reveals which item would have helped.
-    Imperfect: with p_wrong it points at a wrong item, often the popular one."""
-    if rng.random() < p_wrong:
-        if rng.random() < p_popular:
+    Imperfect: with p_wrong it points at a wrong item, often the popular one.
+    u1, u2 are uniforms drawn by the environment, so the reveal is the same
+    for every learner at a given episode."""
+    if u1 < p_wrong:
+        if u2 < p_popular:
             return world.popular
-        return int(rng.choice(world.item_ids[world.n_clusters:]))
+        wrong = world.item_ids[world.n_clusters:]
+        return int(wrong[min(int((u2 - p_popular) / (1 - p_popular) * len(wrong)), len(wrong) - 1)])
     return int(world.answer_ids[world.cue_cluster[cue]])
 
 
-def outcome(rng, world, cue, retrieved, noise=0.1):
-    """Independently evaluated outcome: 1 if the helpful item was in context."""
+def outcome(u, world, cue, retrieved, noise=0.1):
+    """Independently evaluated outcome: 1 if the helpful item was in context.
+    u is a uniform drawn by the environment (label noise)."""
     hit = int(world.answer_ids[world.cue_cluster[cue]]) in set(retrieved)
     r = float(hit)
-    if rng.random() < noise:
+    if u < noise:
         r = 1.0 - r
     return r, hit

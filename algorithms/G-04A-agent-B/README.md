@@ -13,7 +13,7 @@ persistent semantic graph coupled to a frozen model.
 
 - [`REPORT.md`](REPORT.md) — the findings, tagged by claim type, and the brief verbatim.
 - `sim/` — the synthetic world, every learner, and the run scripts (numpy, networkx, matplotlib).
-- `results/` — raw JSON and the printed summaries of every run.
+- `results/` — raw JSON and the printed summaries of every run; `results/snapshots/` holds each E1 run's initial graph and every learner's final state (`.npz`, checksums in `SHA256SUMS`).
 - `figures/` — the plots, rendered from `results/` by `sim/plots.py`.
 
 Placement note: the brief asked for `algorithms/G-04A-agent-B/`, so the

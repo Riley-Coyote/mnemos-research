@@ -1,26 +1,26 @@
-R1 done 91.0 s
-R2 done 182.1 s
+R1 done 88.1 s
+R2 done 175.0 s
 
 R1  (final greedy hit rate: train / held-out, mean over 6 seeds)
   cosine (no graph)           0.07   0.06 ± 0.08
   graph, frozen               0.08   0.06 ± 0.12
-  graph + growth              1.00   0.81 ± 0.11
-  item bandit                 0.28   0.31 ± 0.10
-  episodic kNN (emb)          0.98   0.69 ± 0.07
-  episodic kNN (1-hop exp)    0.99   0.94 ± 0.06
-  Seed Kernel v0.1            0.85   0.43 ± 0.09
-  centred kernel              0.97   0.83 ± 0.07
-  centred, no reward          0.95   0.82 ± 0.03
-  centred + abstraction       0.94   0.80 ± 0.11
+  graph + growth              1.00   0.88 ± 0.07
+  item bandit                 0.27   0.25 ± 0.10
+  episodic kNN (emb)          0.99   0.72 ± 0.09
+  episodic kNN (1-hop exp)    0.99   0.97 ± 0.05
+  Seed Kernel v0.1            0.89   0.53 ± 0.09
+  centred kernel              0.98   0.87 ± 0.07
+  centred, no reward          0.91   0.82 ± 0.09
+  centred + abstraction       0.96   0.86 ± 0.07
 
 R2  (final greedy hit rate: train / held-out, mean over 6 seeds)
   cosine (no graph)           0.06   0.06 ± 0.06
   graph, frozen               0.08   0.06 ± 0.09
-  graph + growth              0.99   0.65 ± 0.08
-  item bandit                 0.28   0.31 ± 0.09
-  episodic kNN (emb)          0.99   0.17 ± 0.05
-  episodic kNN (1-hop exp)    0.99   0.91 ± 0.06
-  Seed Kernel v0.1            0.86   0.35 ± 0.10
-  centred kernel              0.94   0.73 ± 0.06
-  centred, no reward          0.92   0.62 ± 0.06
-  centred + abstraction       0.95   0.81 ± 0.09
+  graph + growth              1.00   0.69 ± 0.04
+  item bandit                 0.19   0.26 ± 0.07
+  episodic kNN (emb)          0.99   0.16 ± 0.05
+  episodic kNN (1-hop exp)    0.99   0.93 ± 0.04
+  Seed Kernel v0.1            0.91   0.38 ± 0.08
+  centred kernel              0.95   0.65 ± 0.08
+  centred, no reward          0.91   0.62 ± 0.08
+  centred + abstraction       0.94   0.72 ± 0.10

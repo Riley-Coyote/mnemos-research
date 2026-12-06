@@ -1,3 +1,8 @@
+# author: Claude Code (agent B, track G-04A)
+# model: claude-opus-5-5
+# harness: Claude Code (cloud)
+# date: 2026-12-06
+# blind: yes
 """Render every figure from the saved result JSON (no re-simulation)."""
 import json, numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -15,7 +20,7 @@ F = "../figures/"
 
 # ---------- E1 bake-off ----------
 r = json.load(open("../results/E1_bakeoff.json"))
-names = list(r["R1"][0].keys())
+names = [n for n in r["R1"][0] if not n.startswith("_")]
 role = {"cosine (no graph)": GRAY, "graph, frozen": GRAY, "item bandit": GRAY,
         "episodic kNN (emb)": GRAY, "episodic kNN (1-hop exp)": S[2], "graph + growth": S[0],
         "Seed Kernel v0.1": S[7], "centred kernel": S[6], "centred, no reward": S[4],
@@ -46,7 +51,7 @@ for ax, key, xl, title in [(axs[0], "p_wrong", "share of revealed outcomes that 
                             "E1b · noisy feedback (R2)"),
                            (axs[1], "sessions", "co-occurrence sessions experienced before training",
                             "E1c · sparse experience (R2)")]:
-    xs = list(s[key].keys()); conds = list(s[key][xs[0]][0].keys())
+    xs = list(s[key].keys()); conds = [c for c in s[key][xs[0]][0] if not c.startswith("_")]
     for c in conds:
         ys = [np.mean([run[c]["curve"][-1][2] for run in s[key][x]]) for x in xs]
         xv = [float(x) for x in xs]

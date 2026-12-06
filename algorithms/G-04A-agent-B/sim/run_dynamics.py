@@ -1,3 +1,8 @@
+# author: Claude Code (agent B, track G-04A)
+# model: claude-opus-5-5
+# harness: Claude Code (cloud)
+# date: 2026-12-06
+# blind: yes
 """E2-E5: small controlled checks of the analytic claims.
 E2 baseline-lag instability   E3 credit assignment & popularity confound
 E4 noise-driven drift / 'differentiation' from identical starts

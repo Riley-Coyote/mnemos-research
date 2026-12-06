@@ -10,18 +10,22 @@ blind: yes
 
 **One-paragraph answer.** The Seed Kernel v0.1, as written, fails in three
 ways I can prove and reproduce: its learning signal is mostly invisible after
-normalisation, its weights are absorbed at zero by noise, and it runs away to
-the clip bounds whenever its baseline is slower than the reward it changes. One
+normalisation, its weights are absorbed at zero by noise (when updates are
+restricted to existing edges; unrestricted, it instead writes an edge between
+every co-activated pair), and it runs away to the clip bounds whenever its
+baseline is slower than the reward it changes. One
 local rule fixes all three and replaces three of its five parts: sample the
 spreading activation as random walks, and use the *centred* traversal count
 `z_ij = N_ij − N_i·π_ij` as the eligibility. That is REINFORCE for the walk:
 eligibility, reward modulation and homeostatic normalisation fall out of one
 gradient. But in a controlled bake-off, most of the benefit of the whole
 graph came from two cheaper things: **edges that experience creates** (what
-co-occurred, and what the outcome revealed). Reward plasticity added
-something only when the feedback was noisy. A non-graph competitor (remember,
-per cue, which items helped; borrow from the cue most often seen alongside)
-beat every graph learner I built. Do not assume the graph learner wins; it has
+co-occurred, and what the outcome revealed). Reward plasticity added little
+that I could measure: within noise in the default world, and under very noisy
+feedback it beat its own no-reward ablation but still lost to a plain graph
+that only grows. A non-graph competitor (remember, per cue, which items
+helped; borrow from the cue most often seen alongside) beat every graph
+learner I built. Do not assume the graph learner wins; it has
 to earn its place against that baseline.
 
 ![E1 bake-off](figures/E1_bakeoff.png)
@@ -158,7 +162,7 @@ represent them; you need a node *for* the conjunction (an abstraction, §4.4),
 or a nonlinearity such as thresholding.
 
 `[EVD]` (E1d, `results/E1d_depth.txt`) Depth matters. In regime R2, held-out
-accuracy rose with `d`: 0.25 → 0.38 → 0.56 → 0.73 for the centred kernel at
+accuracy rose with `d`: 0.23 → 0.42 → 0.53 → 0.65 for the centred kernel at
 `d` = 0.3, 0.5, 0.7, 0.85. Generalisation here needs a two-hop path (new cue →
 cue it co-occurred with → item that helped), and short walks rarely make two
 hops. I had predicted the opposite (that deep diffusion would dilute the
@@ -240,14 +244,26 @@ the sum along the direction of the update, so the condition tightens as the
 graph grows. A per-context baseline `r̂(s)` removes the context-difficulty
 part of `E[r] − r̂` but not the lag.
 
-### 2.5 Noise alone kills the graph: zero is absorbing
+### 2.5 Noise alone kills the graph — in the edge-restricted variant
 
-`[INF]` (provable) Under the Seed Kernel, an edge at `w_ij = 0` carries no
-activation into `j` from `i`, so its co-activation eligibility through that
-edge is 0 and it can never be strengthened again. Under a reward that is
-pure noise (`E[δ] = 0`), each weight is a bounded martingale with an
-absorbing barrier at 0 and a reflecting one at 1; it is absorbed with
-probability 1. Rows whose every edge reaches 0 die.
+The brief's update applies `ηδ a_i a_j` to every pair. That leaves two
+readings, and they fail differently:
+
+- **Unrestricted (as written).** An absent edge `i→j` still has eligibility
+  `a_i a_j > 0` whenever both ends are reached by other paths (for example,
+  with `0→1→2`, `2→2`, seed 0 and `d = 0.85`, `a_0 = 0.15`, `a_2 ≈ 0.72`, so
+  the absent `0→2` grows on positive surprise). Zero is not absorbing, but the
+  update then writes an edge between every co-activated pair: O(n²) growth per
+  step, and the graph drifts toward the co-activation matrix of its own
+  propagation. I did not simulate this variant. (Credit to the automated
+  reviewer on PR 23 for the counterexample.)
+- **Restricted to existing edges** (what E1 and E4 simulate, `mask_existing=True`
+  in `sim/learners.py`). `[INF]` (provable) Here an edge at `w_ij = 0` can never
+  be strengthened again: the mask removes it. In the one-hop form of E4 it
+  is also inert, since `a_j ∝ P_ij = 0`. Under a reward that is pure noise
+  (`E[δ] = 0`), each weight is a bounded martingale with an absorbing barrier at
+  0 and a reflecting one at 1, so it is absorbed with probability 1. Rows whose
+  every edge reaches 0 die.
 
 `[EVD]` (E4, `figures/E4_noise_drift.png`) Coin-flip reward, 30 nodes, 6
 replicas: 87% of edges were at exactly zero after 6,000 steps, and 87% of
@@ -257,7 +273,8 @@ replica.)
 
 `[INF]` This answers question 4 (collapse). Collapse and runaway are both
 present: runaway to 1 under sustained positive surprise (§2.4), absorption at
-0 under noise (§2.5), and erasure of preferences when a row saturates
+0 under noise in the restricted variant or unbounded densification in the
+unrestricted one (§2.5), and erasure of preferences when a row saturates
 (§2.3). Normalisation alone is **not** sufficient: it hides uniform growth
 (good) but does nothing about the absorbing boundary or saturation, and it is
 what makes the one-hop signal invisible (§2.2).
@@ -265,8 +282,8 @@ what makes the one-hop signal invisible (§2.2).
 ### 2.6 The Seed Kernel in the bake-off
 
 `[EVD]` (E1) The Seed Kernel includes the same error-driven growth as
-"graph + growth". Its reward plasticity *lowered* held-out accuracy from 0.81
-to 0.43 (R1) and from 0.65 to 0.35 (R2) relative to growth alone. Its
+"graph + growth". Its reward plasticity *lowered* held-out accuracy from 0.88
+to 0.53 (R1) and from 0.69 to 0.38 (R2) relative to growth alone. Its
 plasticity is net harmful in this world. (Applied only to existing edges; the
 as-written dense `a aᵀ` update would also create an edge between every
 co-activated pair, O(n²) per step. I did not run that variant.)
@@ -337,10 +354,13 @@ of a near-deterministic softmax vanishes. **λ is the adaptability knob, and
 it is a straight trade against accuracy in a stationary world.**
 
 `[EVD]` (E1, E1b) In the bake-off the centred kernel beat the Seed Kernel
-everywhere (R1 0.83 vs 0.43; R2 0.73 vs 0.35) and beat its own no-reward
-ablation by 0.11 in R2 and by 0.22 when 70% of revealed outcomes pointed at
-the wrong item (0.47 vs 0.25). Reward plasticity's job, here, is **pruning
-the errors that growth lets in**.
+everywhere (R1 0.87 vs 0.53; R2 0.65 vs 0.38). Against its own no-reward
+ablation it gained +0.05 (R1) and +0.03 (R2), inside the seed-to-seed sd
+(~0.08), and +0.09 when 70% of revealed outcomes pointed at the wrong item
+(0.40 vs 0.31). But at that noise level the deterministic growth-only graph
+scored 0.51, above both. `[INF]` What reward plasticity is for, here, is
+**pruning the errors that growth lets in**; in this world the noise of
+sampled retrieval cost about as much as the pruning gained.
 
 ---
 
@@ -371,33 +391,34 @@ seeds):
 | --- | --- | --- | --- |
 | cosine, no graph | 0.06 | 0.06 | frozen similarity |
 | graph, frozen | 0.06 | 0.06 | PPR on the initial graph |
-| **graph + growth** | 0.81 | 0.65 | add edge cue→revealed item; no reward learning |
-| item bandit | 0.31 | 0.31 | similarity + one utility per item (no graph) |
-| episodic kNN (embedding) | 0.69 | 0.17 | per-cue item values; new cue borrows from nearest cue by embedding |
-| **episodic kNN (1-hop experience)** | **0.94** | **0.91** | same, nearest = cue most co-occurred with |
-| Seed Kernel v0.1 | 0.43 | 0.35 | as briefed, plus the same growth |
-| centred kernel | 0.83 | 0.73 | §3 |
+| **graph + growth** | 0.88 | 0.69 | add edge cue→revealed item; no reward learning |
+| item bandit | 0.25 | 0.26 | similarity + one utility per item (no graph) |
+| episodic kNN (embedding) | 0.72 | 0.16 | per-cue item values; new cue borrows from nearest cue by embedding |
+| **episodic kNN (1-hop experience)** | **0.97** | **0.93** | same, nearest = cue most co-occurred with |
+| Seed Kernel v0.1 | 0.53 | 0.38 | as briefed, plus the same growth |
+| centred kernel | 0.87 | 0.65 | §3 |
 | centred, no reward | 0.82 | 0.62 | §3 with η = 0 (growth + experience edges only) |
-| centred + abstraction | 0.80 | 0.81 | §3 + hub nodes (§4.4) |
+| centred + abstraction | 0.86 | 0.72 | §3 + hub nodes (§4.4) |
 
 `[INF]` Reading of the table, in order of size of effect:
 
 1. **Experience-created structure is the main effect.** Frozen similarity and
    frozen graphs got 0.06. Adding edges from revealed outcomes took a plain
-   PPR graph to 0.65–0.81 with *no reward learning at all*. This is the
+   PPR graph to 0.69–0.88 with *no reward learning at all*. This is the
    cleanest sense in which the system "develops beyond its pretrained
    parameters": it acquires relations the embedding does not contain.
 2. **Pretrained similarity transfers only what pretraining already knew.**
-   Episodic kNN on embeddings fell from 0.69 (R1) to 0.17 (R2). Every method
+   Episodic kNN on embeddings fell from 0.72 (R1) to 0.16 (R2). Every method
    that used co-occurrence held up in R2.
 3. **The simplest experience-based method won.** Per-cue item values with
-   a one-hop experience fallback scored 0.91–0.94 and was flat across feedback
-   noise (0.93 at 70% wrong reveals, E1b). It is a graph, minimally: cue–cue
+   a one-hop experience fallback scored 0.93–0.97 and was flat across feedback
+   noise (0.96 at 70% wrong reveals, E1b). It is a graph, minimally: cue–cue
    edges from co-occurrence, cue→item value edges, one hop, hard argmax, and a
    delta rule on what was used.
-4. **Reward plasticity is second-order.** +0.01 in R1, +0.11 in R2, rising as
-   feedback gets noisier (E1b).
-5. **Global per-item utility (bandit) cannot do context.** 0.31: it learns
+4. **Reward plasticity is second-order, and not established here.** +0.05 in
+   R1, +0.03 in R2 (both within noise), +0.09 at 70% wrong reveals (E1b), where
+   growth alone still scored higher.
+5. **Global per-item utility (bandit) cannot do context.** 0.25–0.26: it learns
    "the six answers are useful" but not which one goes with which cue.
 
 ![E1b/c sweeps](figures/E1bc_sweeps.png)
@@ -407,7 +428,7 @@ from **one strongest path** (max-product), while PPR ranks by a **sum over all
 paths** (sum-product), which lets many weak, noisy paths outvote one strong
 correct one. Test: replace visit-count ranking with best-path (max-product /
 Viterbi-style) scoring over the same graph and the same centred rule; prediction:
-it closes most of the gap to 0.91. Competing explanation: the gap is
+it closes most of the gap to 0.93. Competing explanation: the gap is
 evaluation noise from sampled walks (24 walks at test time); prediction
 under that: raising test-time walks to 500 closes it. Both are cheap runs I
 did not do.
@@ -435,10 +456,11 @@ add one hub node per community with edges cue↔hub, and when an item is
 revealed for a cue, attach it to the cue's hub as well.
 
 `[EVD]` (E1, E1c) The hub raised the centred kernel's held-out accuracy in R2
-by 0.08 (0.73 → 0.81) and helped most when experience was sparse: +0.15 at
-12 sessions, +0.05 at 24, +0.12 at 48, +0.08 at 150. In R1 it changed
-nothing measurable (0.83 → 0.80, within noise). It never beat the one-hop
-episodic method.
+by 0.07 (0.65 → 0.72) and helped most when experience was sparse: +0.17 at
+12 sessions, +0.21 at 24, +0.15 at 48, +0.07 at 150. In R1 it changed
+nothing measurable (0.87 → 0.86). It never beat the one-hop episodic
+method. Of everything added on top of growth, it is the mechanism with the
+clearest measured gain.
 
 `[INF]` Why it helps: a clique of `n` co-occurring cues needs `n(n−1)` edges
 to connect them; a hub needs `2n`, and one revealed item attached to the hub
@@ -461,11 +483,11 @@ validation criterion.
 
 1. **Necessary, redundant, incompatible.** `[EVD]` Necessary here:
    error-driven growth (everything without it scored 0.06) and experience
-   edges (R2 drop from 0.65–0.94 to 0.17 without them). `[INF]` Redundant:
+   edges (R2 drop from 0.62–0.93 to 0.16 without them). `[INF]` Redundant:
    PPR vs bounded spreading activation (same series); normalisation vs
    homeostasis (both come free from the softmax + centred rule).
    Incompatible: co-activation eligibility with row normalisation (§2.2), and
-   hard clipping with learned preferences (§2.3, §2.5).
+   hard clipping with learned preferences (§2.3, §2.5, restricted variant).
 2. **One local rule.** `[INF]` Yes for three of them: §3, `θ += ηδ(N_ij −
    N_iπ_ij) − λ(θ−θ⁰)`. Growth and abstraction stay separate structural
    operations.
@@ -476,8 +498,8 @@ validation criterion.
    (Robbins & Monro 1951; Kushner & Yin 2003; Borkar 2008). With decreasing
    η it converges a.s. to a stationary point, but then it stops adapting.
 4. **Collapse and runaway.** `[EVD]` All three seen in the Seed Kernel:
-   runaway to the upper clip (E2, κ > 1), absorption at zero (E4, 87% of
-   edges), erasure by saturation (E3b). `[INF]` Without λ, softmax learners
+   runaway to the upper clip (E2, κ > 1), absorption at zero in the edge-restricted
+   variant (E4, 87% of edges), erasure by saturation (E3b). `[INF]` Without λ, softmax learners
    entrench instead (E5).
 5. **Causal contribution vs co-activation.** `[INF]` Not separable from
    passive observation with a deterministic retrieval policy: if the same
@@ -506,11 +528,11 @@ validation criterion.
    + accept by validation and description length.
 10. **Simpler non-graph mechanisms.** `[EVD]` A per-cue value table with a
     nearest-experienced-cue fallback matched or beat every graph learner
-    here (0.91–0.94). It is episodic control (Blundell et al. 2016;
+    here (0.93–0.97). It is episodic control (Blundell et al. 2016;
     Pritzel et al. 2017), with "nearest" defined by experience rather than by
     embedding. Retrieval-augmented and kNN memories (Khandelwal et al. 2020;
     Lewis et al. 2020) are the embedding-only version, and fail where
-    structure is only in experience (0.17 in R2).
+    structure is only in experience (0.16 in R2).
 11. **Learning without extra trained networks.** `[INF]` Everything here
     uses counts, logits, a scalar baseline, and graph algorithms; none trains a
     network. The frozen model is used only as the thing that is helped (and,
@@ -534,14 +556,16 @@ improvement in a frozen-model memory, in decreasing order of measured effect:
 2. Experience edges: link what co-occurs in the same session.
 3. A retrieval that follows experience edges at least two hops (or a hard
    one-hop lookup from the most-related experienced context).
-4. Credit on what was used, centred on what was expected, with decay to the
-   prior (§3) — needed when the revealed outcomes are noisy.
-5. Hubs from communities of the experience graph — helps when experience is
-   sparse.
+4. Hubs from communities of the experience graph — helps most when
+   experience is sparse.
+5. If reward plasticity is used at all: credit on what was used, centred on
+   what was expected, with decay to the prior (§3). Its benefit was not
+   established here; its safety properties were (§2 vs §3).
 
 Competing explanation (must be tested before adopting H-B2): items 1–3 alone,
 in the episodic form, are sufficient, and 4–5 are only worth their cost at
-scale or under heavier noise than tested here.
+scale, under heavier noise, or with graded and delayed outcomes, none of
+which was tested here.
 
 `[INF]` Ablations I recommend running in any real-scale test, each against
 the **one-hop experience episodic baseline** (not against cosine retrieval,
@@ -551,7 +575,7 @@ which is too weak to be informative):
 | --- | --- |
 | no growth | is anything learned at all |
 | no co-occurrence edges | is the gain from experience structure or from reward |
-| η = 0 (no reward plasticity) | does plasticity add beyond growth (E1: +0.11 in R2) |
+| η = 0 (no reward plasticity) | does plasticity add beyond growth (E1: +0.03 in R2, within noise) |
 | co-activation vs centred eligibility | §2.2–2.3 at scale |
 | λ ∈ {0, small, large} with a world switch | adaptability (E5) |
 | sum-path vs best-path ranking | H-B1 |
@@ -562,13 +586,27 @@ which is too weak to be informative):
 
 ## 7. Limits of this work
 
+- `[OBS]` **Deviation, recorded.** The first version of this PR (commit
+  2a00fbe) reused one random stream for the environment and the learner, so
+  learners that drew different numbers of random walks faced different cues,
+  label noise and reveals. The automated reviewer on PR 23 caught it. The
+  environment now draws per episode from its own generator keyed by (seed,
+  episode), every draw unconditional, and learner randomness is a separate
+  stream. E1, E1b, E1c and E1d were re-run; every number in §2.1, §2.6, §3,
+  §4 and §5 is from the re-run. The change that mattered: the centred kernel's
+  advantage over its no-reward ablation shrank from +0.11 to +0.03 in R2, and
+  the claim that reward plasticity helps was weakened accordingly. E2–E5 were
+  unaffected (they do not share streams across conditions).
+- `[OBS]` Every E1 run now saves the initial graph and each learner's final
+  state in `results/snapshots/` (`.npz`, with `SHA256SUMS`).
+
 - `[OBS]` Everything here is synthetic: a 84-node world, random
   embeddings, a stand-in "model" that succeeds if and only if one item is in
   context. A real frozen model can succeed from partial or several items;
   outcomes are graded and delayed; the revealed item is itself a model
   judgment.
 - `[OBS]` Hyperparameters were set by hand once and not tuned per condition
-  (η, λ, d, walks). A tuned Seed Kernel would do better than 0.35–0.43; my
+  (η, λ, d, walks). A tuned Seed Kernel would do better than 0.38–0.53; my
   analytic results say it cannot fix §2.2–2.5 by tuning alone, only delay them.
 - `[OBS]` 6 seeds in the bake-off; the held-out set is 24 cues. Differences
   under ~0.1 are within noise (see the sd column of
@@ -590,8 +628,10 @@ python run_dynamics.py          # E2-E5 ~30 s  -> ../results/E2-E5_dynamics.{jso
 python plots.py                 # figures from the saved JSON
 ```
 
-All randomness is seeded (`world` seed = run index; learner stream seed =
-10000 + run index; evaluation seed = 99 + episode). Run on Python 3.13,
+All randomness is seeded: world seed = run index; environment stream =
+`default_rng((10000 + run index, episode))`; learner stream = 20000 + run
+index; evaluation seed = 99 + episode. Graph snapshots and checksums are in
+`results/snapshots/`. Run on Python 3.13,
 numpy, matplotlib, networkx, Linux.
 
 ## 9. References

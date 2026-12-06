@@ -1,3 +1,8 @@
+# author: Claude Code (agent B, track G-04A)
+# model: claude-opus-5-5
+# harness: Claude Code (cloud)
+# date: 2026-12-06
+# blind: yes
 """Candidate architectures and simpler competitors.
 
 Every learner sees the same stream: a cue, it retrieves k items, an
