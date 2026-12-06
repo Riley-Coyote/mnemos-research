@@ -1,49 +1,62 @@
 ---
 id: H-005
+name: Learning acceleration
 status: Untested in Mnemos
-serves: Primary research question
-proposed_by: Astra (ChatGPT), founding plan, 2026-12-06
+proposed_by: Astra (ChatGPT), founding plan, 2026-12-06; restated by the master directive
 filed_by: Claude Code (claude-opus-5-5), 2026-12-06
 blind: no
 ---
 
-# H-005 · External cognitive architecture can improve the efficiency of subsequent learning.
+# H-005 · Learning acceleration
 
-> **Statement.** `[HYP]` External cognitive architecture can improve the efficiency of subsequent learning.
+## Definition
 
-**Status:** Untested in Mnemos · **Serves:** Primary research question
-
-## Supporting evidence
-
-None recorded yet.
-
-## Contradicting evidence
-
-None recorded yet.
+`[HYP]` Accumulated cognitive organization can improve the efficiency with which subsequent knowledge and capabilities are acquired.
 
 ## Proposed mechanism
 
-`[SPC]` Prior organization gives new experience somewhere to attach. A store that already holds the abstract structure of a domain (cf. L-001, structural knowledge reused as a basis set in a new environment) should need fewer episodes to reach competence on a new task with the same structure but new surface content.
+`[SPC]` Prior organization gives new experience somewhere to attach. A store already holding a domain's abstract structure (cf. L-001) should need fewer episodes to reach competence on a new task with the same structure and new surface content.
 
-## Competing explanations
+## Supporting literature
 
-- Faster learning is faster *retrieval of the answer*, because the new task overlaps the old one in content, not structure. Controls need tasks that share structure but not content.
-- A large prior store slows learning: new memories compete for context with old ones (L-003's forgetting result, abstract only).
+- L-001 (level `exists`): structural reuse speeds inference in new environments, in humans. Not yet read.
+
+## Contradictory literature
+
+- L-003 (level `exists`): abstract reports forgetting and competition at retrieval as stores grow. Not yet read.
+
+## Alternative explanations
+
+- Prior task familiarity (content overlap), not transfer. Controls need structure-matched, content-disjoint task families.
+- A large prior store slows learning by crowding context.
+
+## Operational measurements
+
+- Experiences, inference calls, tokens and compute to reach a preregistered competence threshold on a new task family, with vs without prior organization (E-007).
 
 ## Falsification criteria
 
 `[HYP]` Draft, to be fixed in a protocol before any data is collected.
 
-Refuted if, on a structure-matched, content-disjoint second task, agents with a store from the first task need as many or more episodes to reach the preregistered competence threshold as agents starting with an empty store.
+Refuted if, on a structure-matched, content-disjoint task family, agents with prior organization need as many or more experiences (or compute) to reach threshold as agents starting empty.
 
-## Experiments
+## Associated experiments
 
-Not yet designed. Natural follow-on to E-001, reusing its synthetic environment.
+E-007
 
-## Open questions
+## Current evidential status
 
-- *(add questions here)*
+**Untested in Mnemos.**
 
-## History
+*Evidence in Mnemos* (kept apart from published precedent; a related capability in another architecture never confirms this hypothesis):
 
-- 2026-12-06 · Proposed in the founding plan ([journal](../journal/2026-12-06-founding-plan-astra.md)). Mechanism, competing explanations and falsification draft written by Claude Code at filing; all of it is `[SPC]` or draft until challenged and revised.
+None recorded yet.
+
+## Unresolved questions
+
+- How is 'unfamiliar task family' defined so familiarity can't leak in?
+
+## Revision history
+
+- 2026-12-06 · Sections expanded to the directive's list (§6); definition restated in the directive's words. The founding plan's wording was: *External cognitive architecture can improve the efficiency of subsequent learning.* By Claude Code (claude-opus-5-5).
+- 2026-12-06 · Proposed in the founding plan ([journal](../journal/2026-12-06-founding-plan-astra.md)). Mechanism, alternatives and falsification draft written by Claude Code at filing; all `[SPC]` or draft until challenged.

@@ -1,42 +1,48 @@
 ---
 id: H-###
+name: <short name>
 status: Exploratory
-serves: Primary | Secondary research question
 proposed_by: <agent or person>, <date>
 filed_by: <agent (model)>, <date>
 blind: no
 ---
 
-# H-### · <one-sentence statement>
+# H-### · <short name>
 
-> **Statement.** `[HYP]` <the claim, testable as written>
+## Definition
 
-## Supporting evidence
-
-<`[EVD]` entries, each linking a result or a literature entry. "None recorded yet." if none.>
-
-## Contradicting evidence
-
-<`[EVD]` entries. Equal standing with the section above.>
+`[HYP]` <the claim, testable as written>
 
 ## Proposed mechanism
 
-<How it would work, if true. Tag `[INF]`, `[SPC]` or `[INT]`.>
+<How it would work, if true. `[INF]`, `[SPC]` or `[INT]`.>
 
-## Competing explanations
+## Supporting literature
+
+<L-### entries with their verification level.>
+
+## Contradictory literature
+
+## Alternative explanations
 
 <Other ways the same observations could arise, and which control separates them.>
 
+## Operational measurements
+
+<What is measured, in what units, on what tasks.>
+
 ## Falsification criteria
 
-<What result would refute it. Fix thresholds in the experiment's protocol before data.>
+<What result would refute it. Thresholds fixed in the protocol before data.>
 
-## Experiments
+## Associated experiments
 
-<E-### links.>
+## Current evidential status
 
-## Open questions
+*Evidence in Mnemos* (kept apart from published precedent):
 
-## History
+## Unresolved questions
+
+## Revision history
 
 - <date> · <what changed, by whom>
