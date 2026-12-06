@@ -24,3 +24,4 @@ hypothesis.
 | Date | Entry | By |
 | --- | --- | --- |
 | 2026-12-06 | [The founding plan](2026-12-06-founding-plan-astra.md) · the conversation the initiative grew from (F-002) | Astra, shared by Riley |
+| 2026-12-06 | [The master orchestration directive](2026-12-06-master-directive.md) · how Phase I runs as a distributed program | Riley and ChatGPT |

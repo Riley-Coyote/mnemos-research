@@ -65,6 +65,33 @@ sufficient for cumulative cognitive development to emerge?
    understood: maladaptive learning, feedback contamination, false-belief
    reinforcement, loss of useful memories.
 
+## From the master directive
+
+Added 2026-12-06 from [the master directive](journal/2026-12-06-master-directive.md) (§2, §18).
+
+- Favor minimal sufficient mechanisms over unnecessary complexity, but
+  simplicity is a research preference, not a conclusion. We must be willing
+  to find that more is needed.
+- Prefer generative rules over predefined cognitive structures.
+- Distinguish memory accumulation from learning; improved retrieval from
+  improved reasoning; behavioral adaptation from demonstrated recursive
+  self-improvement.
+- Investigate emergence without presupposing it.
+- Preserve original evidence and developmental provenance.
+- Require independently verifiable evaluations.
+- Keep experimental adaptation isolated from production systems.
+- Maintain corrigibility, reversibility, inspectability and developmental
+  stability.
+- Never sacrifice rigor to validate an emotionally compelling hypothesis.
+
+*The architecture may be shared. The development may be individual.*
+
+**The developmental cycle we are looking for:** experience becomes
+organization; organization becomes competence; competence improves the
+acquisition of further organization. If it runs cumulatively, the complexity
+of development may far exceed the complexity of the mechanisms that enable
+it. We must earn that conclusion through evidence.
+
 ## Relation to Mnemos
 
 [Mnemos](https://github.com/Riley-Coyote/mnemos-mcp) is the production
@@ -82,6 +109,8 @@ commit decides what is true.
 
 Initial assignments, chosen for the strengths of the tools at hand. They are
 not fixed; an agent may take on any role by saying so in its contribution.
+The Phase I agents (A–G) and exactly what each was told are in
+[`STATE.md`](STATE.md).
 
 | Role | Initially held by | Work |
 | --- | --- | --- |
@@ -92,14 +121,24 @@ not fixed; an agent may take on any role by saying so in its contribution.
 | Mathematical exploration | Independent reasoning models | Graph dynamics, activation, plasticity, stability, minimal update rules |
 | Adversarial review | An independent model or agent | Confounds, competing explanations, attempts at falsification |
 
-## The four tracks of Phase I
+## The tracks of Phase I
 
 | Track | Name | Question it serves |
 | --- | --- | --- |
-| **G-01** | Scientific foundations | Has this been done, and what does the science already say? |
+| **G-01** | Scientific foundations (G-01B: independent review) | Has this been done, and what does the science already say? |
 | **G-02** | Architectural archaeology | What developmental mechanisms already exist in Mnemos, latent or active? |
-| **G-03** | Cognitive geometry | Does learned graph structure improve generalization, not just retrieval? (E-001) |
-| **G-04** | Minimal plasticity | What is the simplest rule set that grows stable, useful organization? |
+| **G-03** | Cognitive geometry (G-03A: experiment specification) | Does learned graph structure improve generalization, not just retrieval? (E-001A/B) |
+| **G-04** | Minimal plasticity (G-04A: mathematics and the Seed Kernel; G-04B: sandbox) | What is the simplest rule set that grows stable, useful organization? |
+| **G-05** | Cognitive inheritance | What survives when persistent state moves between models? |
+| **R-001** | Adversarial review | Why might all of this be wrong? |
+
+## Research territories
+
+From the directive §5. They may turn out to be faces of fewer mechanisms;
+finding that unification is a goal.
+
+I. Structural learning · II. Emergent organization · III. External
+plasticity · IV. Complementary learning systems · V. Dynamical systems
 
 ## How this charter changes
 

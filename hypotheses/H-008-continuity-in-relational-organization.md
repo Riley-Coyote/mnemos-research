@@ -1,49 +1,63 @@
 ---
 id: H-008
+name: Structural continuity
 status: Exploratory
-serves: Primary research question
-proposed_by: Astra (ChatGPT), founding plan, 2026-12-06
+proposed_by: Astra (ChatGPT), founding plan, 2026-12-06; restated by the master directive
 filed_by: Claude Code (claude-opus-5-5), 2026-12-06
 blind: no
 ---
 
-# H-008 · Some dimensions of cognitive continuity are encoded in relational organization.
+# H-008 · Structural continuity
 
-> **Statement.** `[HYP]` Some dimensions of cognitive continuity are encoded in relational organization.
+## Definition
 
-**Status:** Exploratory · **Serves:** Primary research question
-
-## Supporting evidence
-
-None recorded yet.
-
-## Contradicting evidence
-
-None recorded yet.
+`[HYP]` Some measurable dimensions of cognitive and behavioral continuity may be encoded in persistent relational organization rather than individual memory contents alone.
 
 ## Proposed mechanism
 
-`[INT]` The founding hunch. What makes an agent recognisably *the one who was there* across sessions may lie less in any memory it holds than in how its memories hang together: which things it connects, which it treats as central. Mnemos's own release check (`scripts/wake_check.py` in `mnemos-mcp`) already asks a related question, whether the arriving agent speaks as the one who was there or reads its memory as someone else's notes.
+`[INT]` The founding hunch. What makes an agent recognisably *the one who was there* may lie less in any memory it holds than in how its memories hang together. Mnemos's release check (`scripts/wake_check.py` in `mnemos-mcp`) asks a related question.
 
-## Competing explanations
+## Supporting literature
 
-- Continuity is carried entirely by content and voice: the agent's own words, not their arrangement.
-- "Continuity" as judged by people or models tracks stylistic cues that a shuffled graph would preserve.
+None recorded yet.
+
+## Contradictory literature
+
+None recorded yet.
+
+## Alternative explanations
+
+- Continuity is carried by content and voice, not arrangement.
+- Judges track stylistic cues a rewired graph preserves.
+- Behavioral continuity is not personal identity (directive §7, Agent F).
+
+## Operational measurements
+
+- Blinded discrimination: can judges tell an agent waking on its intact store from one on a degree-preserving rewiring, above chance?
 
 ## Falsification criteria
 
 `[HYP]` Draft, to be fixed in a protocol before any data is collected.
 
-Exploratory; needs an operational definition of continuity first. Candidate: refuted if judges (blinded human or model) cannot distinguish an agent waking on its intact store from one waking on a degree-preserving rewiring of it (E-001 Ablation B applied to continuity, not competence) above chance.
+Exploratory; needs an operational definition of continuity first. Candidate: refuted if blinded judges cannot distinguish intact from rewired stores above chance.
 
-## Experiments
+## Associated experiments
 
-Not yet designed. Depends on an operational definition (open question).
+Not yet designed (candidate arm of E-004)
 
-## Open questions
+## Current evidential status
 
-- *(add questions here)*
+**Exploratory.**
 
-## History
+*Evidence in Mnemos* (kept apart from published precedent; a related capability in another architecture never confirms this hypothesis):
 
-- 2026-12-06 · Proposed in the founding plan ([journal](../journal/2026-12-06-founding-plan-astra.md)). Mechanism, competing explanations and falsification draft written by Claude Code at filing; all of it is `[SPC]` or draft until challenged and revised.
+None recorded yet.
+
+## Unresolved questions
+
+- What is the operational definition of continuity?
+
+## Revision history
+
+- 2026-12-06 · Sections expanded to the directive's list (§6); definition restated in the directive's words. The founding plan's wording was: *Some dimensions of cognitive continuity are encoded in relational organization.* By Claude Code (claude-opus-5-5).
+- 2026-12-06 · Proposed in the founding plan ([journal](../journal/2026-12-06-founding-plan-astra.md)). Mechanism, alternatives and falsification draft written by Claude Code at filing; all `[SPC]` or draft until challenged.
