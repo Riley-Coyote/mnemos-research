@@ -1,6 +1,10 @@
 """Token and call estimate for E-001 (COMPUTE.md). Edit the parameters, rerun.
 
-author: Claude Code (Agent D, G-03A) · model: claude-opus-5-5 · date: 2026-12-06
+author: Claude Code (Agent D, track G-03A)
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no (see ../README.md)
 All per-call token sizes are assumptions to be replaced by pilot measurements.
 """
 

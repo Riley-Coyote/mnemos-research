@@ -126,9 +126,12 @@ and the states of each kind, conjugates every permutation
 surface. The result has the identical schema up to relabelling and shares no
 names with `W`.
 
+The new surface is drawn with every source name excluded.
+
 `[OBS]` `python greenhouse.py --selftest` checks this on 12 dev worlds × 200
-random 4-step action sequences: mapped trajectories and outcomes are
-identical, and no entity, kind or operator name is shared (0 collisions).
+random 4-step action sequences (mapped trajectories and outcomes are
+identical) and on 200 dev worlds for names (no entity, kind, state or
+operator name shared). The selftest fails on any collision.
 
 The four relations between a source world `A` and a target world `B` give a
 2 × 2 transfer design (§7):
@@ -189,7 +192,8 @@ found by breadth-first search (2–4 by default).
   scores 0.00 on every split (selftest).
 - Every Plan item's start state does not already satisfy the goal, and its
   optimal length is ≥ 2.
-- Items are unique per world and none is a verbatim copy of an acquisition
+- Items are unique per world (the selftest fails on any duplicate) and none
+  is a verbatim copy of an acquisition
   segment, except in the *rep* split, where that is the point.
 
 ### 3.4 Coverage bookkeeping: what an item needs that was seen
@@ -225,10 +229,10 @@ splits mean what they claim (`python greenhouse.py --selftest`, 12 dev worlds,
 | --- | --- | --- | --- |
 | rep | 0.00 | 1.00 | 1.00 |
 | near | 0.00 | 1.00 | 1.00 |
-| far | 0.00 | 0.22 | 0.96 |
-| unsupported (n=103) | 0.00 | 0.19 | 0.34 |
+| far | 0.00 | 0.23 | 0.95 |
+| unsupported (n=96) | 0.00 | 0.20 | 0.34 |
 
-`[INF]` from that table: *far* separates memorizing from generalizing by 74
+`[INF]` from that table: *far* separates memorizing from generalizing by 72
 points for a symbolic learner, so it can separate them for a model too. The
 *unsupported* split is not at zero for S-TAB-kind because couplings and
 propagated effects leak partial kind information; it is a calibration split,
@@ -236,7 +240,7 @@ not a test of anything.
 
 `[OBS]` Sample efficiency of S-TAB-kind with 5 / 10 / 20 / 40 acquisition
 episodes of 6 steps: *near* 0.97 / 0.97 / 0.99 / 1.00, *far* 0.90 / 0.91 /
-0.96 / 0.97 (12 dev worlds, ad hoc script recorded in the PR). The experience
+0.96 / 0.97 (12 dev worlds, `python reference/sample_efficiency.py`). The experience
 is informative enough after ~10 episodes; 20 is the proposed default.
 
 Plan items carry their own split by the same rule, applied to the atoms along

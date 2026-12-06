@@ -119,7 +119,8 @@ and requires `--yes` above a threshold set in config.
 | --- | --- |
 | Determinism | two generations of the same seeds are byte-identical |
 | Golden parity | for `dev-0 … dev-11` with the reference parameters, the S-TAB table of SPEC §3.4 is reproduced exactly (or any difference is explained by a documented, decided change, with new goldens) |
-| Isomorph | mapped trajectories identical over 12 worlds × 200 sequences; zero shared names |
+| Isomorph | mapped trajectories identical over 12 worlds × 200 sequences; zero shared names over 200 worlds |
+| Uniqueness | no duplicate item within a world |
 | Split semantics | S-TAB-instance ≤ 0.30 and S-TAB-kind ≥ 0.90 on *far*, both 1.00 on *near* (dev-0…11) |
 | Ablation invariants | rewired: in/out-degree sequences equal, ≥ 90% edges changed, no self-loops or duplicates; standardized: topology identical, one weight value; permuted: label multiset equal; shuffled targets: edge count and out-degrees equal |
 | Budget | no memory block exceeds `B`; realized-token report produced |

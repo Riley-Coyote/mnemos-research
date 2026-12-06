@@ -4,7 +4,7 @@ author: Claude Code (Agent D, track G-03A)
 model: claude-opus-5-5
 harness: Claude Code (cloud)
 date: 2026-12-06
-blind: partial (see ../README.md, "What I was told and what I read")
+blind: no (see ../README.md, "What I was told and what I read")
 
 This is a REFERENCE, not the harness. It exists so that the specification in
 ../SPEC.md is executable and its claims about the environment can be checked.
@@ -136,8 +136,13 @@ def generate_world(seed: str, n_entities=8, n_kinds=2, n_ops=4, states=(3, 4),
     return w
 
 
-def surface(r: random.Random, w: World) -> dict:
-    taken: set[str] = set()
+def all_names(w: World) -> set[str]:
+    n = w.names
+    return set(n["entities"] + n["kinds"] + n["ops"] + sum(n["states"], []))
+
+
+def surface(r: random.Random, w: World, exclude: set[str] | None = None) -> dict:
+    taken: set[str] = set(exclude or ())
     return {
         "entities": make_names(r, w.n_entities, (2, 3), taken),
         "kinds": make_names(r, len(w.n_states), (2, 2), taken),
@@ -179,7 +184,8 @@ def isomorph(w: World, seed: str) -> tuple[World, dict]:
         if w.couple[e] is not None:
             couple[se[e]] = se[w.couple[e]]
     v = World(f"{w.seed}~{seed}", kinds, n_states, perms, gate, couple)
-    v.names = surface(rng_for("surface", v.seed), v)
+    # the new surface may share no name with the source (SPEC §2.5)
+    v.names = surface(rng_for("surface", v.seed), v, exclude=all_names(w))
     return v, {"entity": se, "kind": sk, "op": so, "state": ss}
 
 
@@ -295,6 +301,7 @@ def predict_items(w: World, eps: list[dict], n_per_split=40, max_len=3) -> list[
     seen = observed_atoms(w, eps)
     r = rng_for("predict", w.seed)
     items, buckets = [], {"rep": 0, "near": 0, "far": 0, "unsupported": 0}
+    keys: set = set()  # items are unique per world (SPEC §3.3)
     # REP: verbatim segments of acquisition
     # Every item must change something: otherwise "nothing happens" solves it
     # without any knowledge of the rules (SPEC.md §3.3).
@@ -304,8 +311,10 @@ def predict_items(w: World, eps: list[dict], n_per_split=40, max_len=3) -> list[
         i = r.randrange(len(ep["steps"]) - L + 1)
         s0 = tuple(ep["start"]) if i == 0 else tuple(ep["steps"][i - 1]["after"])
         acts = [(st["op"], st["entity"]) for st in ep["steps"][i:i + L]]
-        if run(w, s0, acts)[0] == s0:
+        key = (s0, tuple(acts))
+        if run(w, s0, acts)[0] == s0 or key in keys:
             continue
+        keys.add(key)
         items.append(_predict(w, s0, acts, "rep"))
         buckets["rep"] += 1
     tries = 0
@@ -318,8 +327,10 @@ def predict_items(w: World, eps: list[dict], n_per_split=40, max_len=3) -> list[
             needed |= atoms_of_step(w, s, op, e)
             s, _ = step(w, s, op, e)
         split = classify(needed, seen)
-        if buckets[split] >= n_per_split or s == s0:
+        key = (s0, tuple(acts))
+        if buckets[split] >= n_per_split or s == s0 or key in keys:
             continue
+        keys.add(key)
         buckets[split] += 1
         items.append(_predict(w, s0, acts, split))
     return items
@@ -362,11 +373,15 @@ def bfs_plan(w: World, s0: tuple, goal: dict, max_len=5):
 
 def plan_items(w: World, n=20, lengths=(2, 4)) -> list[dict]:
     r = rng_for("plan", w.seed)
-    items = []
+    items, keys = [], set()
     while len(items) < n:
         s0 = random_state(w, r)
         ents = r.sample(range(w.n_entities), r.randint(1, 2))
         goal = {e: r.randrange(w.n_states[w.kinds[e]]) for e in ents}
+        key = (s0, tuple(sorted(goal.items())))
+        if key in keys:
+            continue
+        keys.add(key)
         p = bfs_plan(w, s0, goal, max_len=lengths[1])
         if p is None or len(p) < lengths[0]:
             continue
@@ -511,8 +526,7 @@ def selftest(n_worlds=12) -> int:
     for i in range(n_worlds):
         w = generate_world(f"dev-{i}")
         v, m = isomorph(w, "x1")
-        name_overlap += len(set(sum([w.names["entities"], w.names["ops"], w.names["kinds"]], [])) &
-                            set(sum([v.names["entities"], v.names["ops"], v.names["kinds"]], [])))
+        name_overlap += len(all_names(w) & all_names(v))
         for _ in range(200):
             s = random_state(w, r)
             acts = [(r.randrange(w.n_ops), r.randrange(w.n_entities)) for _ in range(4)]
@@ -525,8 +539,20 @@ def selftest(n_worlds=12) -> int:
             for e in range(w.n_entities):
                 mapped[m["entity"][e]] = m["state"][w.kinds[e]][f1[e]]
             iso_ok &= (tuple(mapped) == f2 and o1 == o2)
-    print(f"isomorph equivalence     {'ok' if iso_ok else 'FAIL'}   (name collisions: {name_overlap})")
+    print(f"isomorph equivalence     {'ok' if iso_ok else 'FAIL'}")
     fails += not iso_ok
+    for i in range(n_worlds, 200):  # names: check many more worlds than dynamics
+        w = generate_world(f"dev-{i}")
+        name_overlap += len(all_names(w) & all_names(isomorph(w, "x1")[0]))
+    print(f"isomorph shares no names {'ok' if name_overlap == 0 else 'FAIL'}   (200 worlds, collisions: {name_overlap})")
+    fails += name_overlap != 0
+    dups = 0
+    for i in range(n_worlds):
+        d = build(f"dev-{i}")
+        ks = [json.dumps(it, sort_keys=True) for it in d["predict"] + d["plan"]]
+        dups += len(ks) - len(set(ks))
+    print(f"items unique per world   {'ok' if dups == 0 else 'FAIL'}   (duplicates: {dups})")
+    fails += dups != 0
     # 3. the splits mean what they claim: S-TAB learners on each split
     rows = {}
     for i in range(n_worlds):

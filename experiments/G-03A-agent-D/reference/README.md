@@ -24,15 +24,17 @@ that gets built, and the harness must reproduce this code's golden outputs.
 
 ```
 determinism              ok
-isomorph equivalence     ok   (name collisions: 0)
+isomorph equivalence     ok
+isomorph shares no names ok   (200 worlds, collisions: 0)
+items unique per world   ok   (duplicates: 0)
 
 exact-match accuracy on Predict items, 12 dev worlds
 split            n  identity  S-TAB-inst  S-TAB-kind
 rep            480      0.00        1.00        1.00
 near           480      0.00        1.00        1.00
-far            480      0.00        0.22        0.96
-unsupported    103      0.00        0.19        0.34
+far            480      0.00        0.23        0.95
+unsupported     96      0.00        0.20        0.34
 plan items: n=240, mean optimal length 2.60
 
-golden digest dev-0      de2f924e66e68bb8   (greenhouse-ref-0.1)
+golden digest dev-0      868b61367c5e7207   (greenhouse-ref-0.1)
 ```

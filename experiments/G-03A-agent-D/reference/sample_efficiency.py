@@ -1,6 +1,10 @@
 """S-TAB-kind accuracy by amount of acquisition (SPEC.md §3.4). Ad hoc check.
 
-author: Claude Code (Agent D, G-03A) · model: claude-opus-5-5 · date: 2026-12-06
+author: Claude Code (Agent D, track G-03A)
+model: claude-opus-5-5
+harness: Claude Code (cloud)
+date: 2026-12-06
+blind: no (see ../README.md)
 """
 import greenhouse as g
 

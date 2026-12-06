@@ -46,7 +46,7 @@ In this order, each cut stated in the preregistration:
 2. Drop C0-SC to k = 3 (−6%).
 3. Run E-001B on *far* and *plan* only (−11%).
 4. Drop C1 and C8a (−7%).
-5. Fewer worlds: 32 keeps power ≈ 0.82 at 8 pp (ANALYSIS-PLAN §4).
+5. Fewer worlds: 32 keeps power ≈ 0.83 at 6 pp (ANALYSIS-PLAN §4).
 
 Never cut C0, C4, C5, C6, C2, B2, B3 or the gate conditions C9 and C10.
 

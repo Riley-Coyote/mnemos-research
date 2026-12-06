@@ -54,8 +54,8 @@ atoms* it needs and whether acquisition showed them:
 - *neg*: the old names on new rules (negative transfer).
 
 `[OBS]` Two symbolic learners that see exactly the same experience confirm the
-split does what it claims: on *far*, the one that memorizes scores 0.22 and
-the one that uses the kind principle scores 0.96; both score 1.00 on *near*
+split does what it claims: on *far*, the one that memorizes scores 0.23 and
+the one that uses the kind principle scores 0.95; both score 1.00 on *near*
 (`python reference/greenhouse.py --selftest`, 12 dev worlds, 480 items per
 split).
 
@@ -70,8 +70,8 @@ graph conditions read the *same records*.
 
 **Primary contrasts** (Holm, world as the unit, 40 worlds): intact vs
 flattened, intact vs rewired, intact vs vector retrieval (all on *far*), and
-accurate vs shuffled relations in E-001B. `[OBS]` Simulated power ≈ 0.91 for
-an 8-point difference (`reference/power_sim.py`; variance parameters are
+accurate vs shuffled relations in E-001B. `[OBS]` Simulated power ≈ 0.92 for
+a 6-point difference (`reference/power_sim.py`; variance parameters are
 guesses until the pilot).
 
 **Gates before any test data:** the model must be able to use the true rules
@@ -87,7 +87,7 @@ a pilot is 3,360 calls. Cuts are listed in order.
 - `[OBS]` The reference generator is deterministic (two builds byte-identical,
   golden digest printed by the selftest).
 - `[OBS]` Isomorphs behave identically under the mapping on 12 worlds × 200
-  random sequences, with no shared names.
+  random sequences, and share no names over 200 worlds.
 - `[OBS]` Split semantics: table above. `[OBS]` S-TAB-kind reaches 0.90 on
   *far* after 5 episodes and 0.96 after 20 (`reference/sample_efficiency.py`).
 - `[OBS]` The reference name filter is too weak alone: before adding a rule,
@@ -96,8 +96,8 @@ a pilot is 3,360 calls. Cuts are listed in order.
 - `[OBS]` Requiring every Predict item to change something brings the
   no-change baseline to 0.00 on every split; without it, it scored 0.29–0.39
   (both observed in the selftest, before and after the change).
-- `[INF]` E-001 is powered for 8 points, not 5. Finer claims need more worlds,
-  not more items, under the assumed variance structure.
+- `[INF]` E-001 is powered for 6 points (0.92), not 5 (0.77). Finer claims
+  need more worlds, not more items, under the assumed variance structure.
 - `[HYP]` Level 6 of the brief (improving the learning mechanism itself) is
   measurable as a transplant of the update policy into an empty store
   (SPEC §7.1). Not part of E-001.

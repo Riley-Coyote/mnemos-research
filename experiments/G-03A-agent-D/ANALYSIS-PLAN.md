@@ -47,29 +47,32 @@ scale.
 
 ## 3. Smallest effect of interest and equivalence
 
-`[DEC-proposed]` SESOI = **8 percentage points** of exact-match accuracy on
+`[DEC-proposed]` SESOI = **6 percentage points** of exact-match accuracy on
 *far*. For any primary contrast that is not significant, TOST with bounds
-±8 pp at α = 0.05 decides between "equivalent within 8 pp" and
+±6 pp at α = 0.05 decides between "equivalent within 6 pp" and
 "inconclusive". Saying "no effect" is allowed only after a passed TOST.
 
-`[INF]` 8 pp, not 5, because of the power below. A finer claim needs more
-worlds, not more items: the world × condition variance dominates.
+`[INF]` 6 pp, not 5, because of the power below: 5 pp at 0.9 power needs
+about 60 worlds. A finer claim needs more worlds, not more items, because
+the world × condition variance dominates.
 
 ## 4. Power
 
 `[OBS]` `python reference/power_sim.py` (2,000 simulations; logit model with
-world sd 0.6, item sd 1.2, world × condition sd 0.25, base accuracy 0.5;
-80 far items per world over both orders; α = 0.05/4):
+world sd 0.6, item sd 1.2, world × condition sd 0.25; base and treated
+accuracies calibrated on the marginal scale, i.e. averaged over all random
+effects, so Δ is the mean difference the test measures; 80 far items per
+world over both orders; α = 0.05/4):
 
-| Worlds | Δ = 5 pp | Δ = 8 pp | Δ = 10 pp |
-| --- | --- | --- | --- |
-| 24 | 0.23 | 0.64 | 0.86 |
-| 32 | 0.35 | 0.82 | 0.96 |
-| **40** | 0.46 | **0.91** | 0.99 |
-| 48 | 0.55 | 0.95 | 1.00 |
-| 64 | 0.71 | 0.99 | 1.00 |
+| Worlds | Δ = 5 pp | Δ = 6 pp | Δ = 8 pp | Δ = 10 pp |
+| --- | --- | --- | --- | --- |
+| 24 | 0.46 | 0.65 | 0.92 | 0.99 |
+| 32 | 0.65 | 0.83 | 0.98 | 1.00 |
+| **40** | 0.77 | **0.92** | 1.00 | 1.00 |
+| 48 | 0.84 | 0.95 | 1.00 | 1.00 |
+| 64 | 0.95 | 0.99 | 1.00 | 1.00 |
 
-`[INF]` 40 worlds gives ~0.9 power at 8 pp. The variance parameters are
+`[INF]` 40 worlds gives ~0.9 power at 6 pp. The variance parameters are
 guesses `[SPC]`; the pilot (§8) re-estimates them on dev worlds and the
 preregistration fixes N from the re-run simulation, never from test data.
 
@@ -114,7 +117,7 @@ recorded; it never touches test worlds.
 ## 8. Pilot
 
 4 dev worlds, one order, conditions C0, C2, C4, C5, C6, C9, C10, no
-replicates (about 3,400 calls). Purpose: measure realized token sizes,
+replicates (3,360 calls). Purpose: measure realized token sizes,
 invalid rates, the variance components for §4, and run G1–G7. Pilot results
 are never pooled with test results.
 
