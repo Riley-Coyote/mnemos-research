@@ -334,13 +334,23 @@ therefore restates "durably changes what gets retrieved", which is H-001.
 produces different answers. That is true of any RAG system whose index
 changes.
 
-**Falsify.** **[PROPOSAL]** *Oracle-replay test*: log the exact context the
-developed system builds for each test task, then give that context to the
-memory-less model. If outputs match, the "change in reasoning" is fully a
-change in context; the claim must then be restated as a claim about the
-selection policy. *Durability test*: after development, run a block of
+**Falsify.** **[PROPOSAL]** *State-reset test* (the decision criterion):
+after development, make copies of the store that keep every memory's content
+but reset one learned component at a time to its initial state: the
+accessibility weights; the relations; the organization (clusters, hierarchy).
+Then run the same later sessions on each copy and on the intact store. H-003
+fails, for a component, if resetting it leaves held-out behavior unchanged
+within seed noise. *Durability test*: after development, run a block of
 interfering unrelated tasks, then retest; report a retention curve against an
 append-only log under the same interference.
+
+**[INF]** *Oracle replay* (give the memory-less model the exact context the
+developed system built) is only an attribution check. With the model frozen,
+identical context gives the same output distribution by construction, so a
+match cannot tell adaptation from its absence; it only confirms that whatever
+changed, changed through context. (Corrected after a review comment on PR 14;
+the first version of this section used oracle replay as the falsifier, which
+was wrong.)
 
 ### H-004 · Some externally acquired competence survives migration between models
 
@@ -553,8 +563,8 @@ matched total compute:
 8. **[PROPOSAL]** Causal interventions (filler, swap) on retrieved organized
    material (§1.3).
 9. **[PROPOSAL]** Rewrite H-006 and H-009 to be falsifiable, or demote them to
-   observations. Merge H-003 into H-001 unless the oracle-replay test is
-   adopted.
+   observations. Merge H-003 into H-001 unless the state-reset test (§2,
+   H-003) is adopted.
 10. **[PROPOSAL]** State in the charter that H-001 and H-004 are substantially
     answered in the literature, and concentrate effort on H-002, H-005, H-008.
 11. **[PROPOSAL]** Operational descriptions before metaphors (§1.12).

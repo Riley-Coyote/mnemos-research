@@ -78,13 +78,19 @@ independence is worth.
 - **Leak 1.** The working environment had `mnemos-mcp` cloned, and it loaded
   that repo's `CLAUDE.md` into my context automatically at the start. So I
   saw a summary of how the current Mnemos default saves, fades and links
-  memories. I did not use it as evidence below.
+  memories. I used it in one place only (see the exception below).
 - **Leak 2.** The project's memory tool surfaced, unprompted, a short note
   about the G-02 audit, including its headline (the system "learns by
   exposure, never by outcome"; "links barely change results at defaults").
-  I did not use it either. Every argument below is built from the brief and
-  from published work. Where my critique happens to agree with that headline,
+  I used it in one place only (see the exception below). Every other argument
+  in REVIEW.md is built from the brief and from published work. Where my critique happens to agree with that headline,
   treat the agreement as weaker than two independent findings.
+- **Exception.** REVIEW.md §1.11 (conflict of interest) cites both leaked
+  sources as observations: the memory note for where the program is hosted,
+  and `CLAUDE.md` for the system's builders calling continuity "the product".
+  That argument depends on leaked context, so weigh it as non-blind. No other
+  section uses either source. (Corrected after a review comment on PR 14; the
+  first version said neither source was used.)
 - **Leak 3.** When I wrote my files into this repository, the environment
   auto-loaded its `AGENTS.md` (the research protocol) into my context. I used
   it only for form: the claim tags, the signature block and the `blind`
