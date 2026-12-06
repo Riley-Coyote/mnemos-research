@@ -35,7 +35,14 @@ Only `read` or `assessed` entries may be cited as `[EVD]` in a hypothesis.
 
 Details: [`seed-papers.md`](seed-papers.md).
 
+Also here:
+
+- [`coordinator-bibliography.md`](coordinator-bibliography.md) · ChatGPT's starting bibliography from the master directive §8. All `unverified`. Withheld from Agent C until its report is recorded.
+- `G-01B-agent-C/` · Agent C's independent literature and novelty report, written without the bibliography or the seed papers.
+
 ## G-01 plan
+
+*Superseded in part by the master directive: G-01B (Agent C) is the independent review; field reviews follow it.*
 
 Several independent reviews, each in one field, then one synthesis into a
 research map: machine learning (continual learning, memory-augmented agents,
