@@ -1,0 +1,4 @@
+0.3 {'graph + growth': 0.45, 'centred kernel': 0.25, 'centred + abstraction': 0.2}
+0.5 {'graph + growth': 0.47, 'centred kernel': 0.38, 'centred + abstraction': 0.36}
+0.7 {'graph + growth': 0.47, 'centred kernel': 0.56, 'centred + abstraction': 0.62}
+0.85 {'graph + growth': 0.65, 'centred kernel': 0.73, 'centred + abstraction': 0.81}
