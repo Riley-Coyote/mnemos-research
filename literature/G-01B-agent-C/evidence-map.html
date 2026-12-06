@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-01B · Can a frozen model develop through what it keeps?</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --ink:#1c1b19; --muted:#6b675f; --rule:#dcd7cc; --card:#fffdf8;
+    --gain:#2f6f5e; --gain-soft:#cfe3da; --harm:#b4532a; --harm-soft:#f1d9cc;
+    --open:#7a6a2a; --open-soft:#efe6c4; --none:#c9c3b6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141412; --ink:#ece8df; --muted:#9d978b; --rule:#2e2c28; --card:#1b1a17;
+      --gain:#6fbfa5; --gain-soft:#23392f; --harm:#e08a5f; --harm-soft:#3d271c;
+      --open:#d6c06a; --open-soft:#37321b; --none:#4a463f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:56px 28px 72px}
+  .eyebrow{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{font:600 38px/1.12 ui-serif,Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;margin:14px 0 12px;max-width:820px}
+  .lede{font-size:17px;color:var(--muted);max-width:760px;margin:0 0 40px}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  section{border-top:1px solid var(--rule);padding:34px 0}
+  .grid{display:grid;gap:28px}
+  .g2{grid-template-columns:1.25fr 1fr}
+  @media (max-width:860px){.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px 22px 18px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  /* ladder */
+  .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:700px){.ladder{grid-template-columns:1fr}}
+  .rung{border-radius:12px;padding:18px;border:1px solid var(--rule);background:var(--card);position:relative}
+  .rung .k{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted)}
+  .rung h3{font:600 20px/1.2 ui-serif,Georgia,serif;margin:8px 0 6px}
+  .rung p{margin:0;font-size:13.5px;color:var(--muted)}
+  .rung .tag{display:inline-block;margin-top:12px;font:600 11px/1 ui-monospace,monospace;padding:6px 8px;border-radius:999px}
+  .t-yes{background:var(--gain-soft);color:var(--gain)}
+  .t-no{background:var(--open-soft);color:var(--open)}
+  /* dot plot */
+  svg text{fill:var(--ink);font-family:ui-sans-serif,-apple-system,Inter,Helvetica,Arial,sans-serif}
+  .axis{stroke:var(--rule)} .lbl{font-size:12.5px} .sub{font-size:11px;fill:var(--muted)}
+  .num{font:600 11px ui-monospace,monospace}
+  /* matrix */
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+  th{font:600 11px/1.2 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pill{display:inline-block;min-width:104px;text-align:center;font:600 11px/1 ui-monospace,monospace;padding:6px 8px;border-radius:999px}
+  .p-dem{background:var(--gain-soft);color:var(--gain)}
+  .p-nar{background:var(--open-soft);color:var(--open)}
+  .p-fail{background:var(--harm-soft);color:var(--harm)}
+  .p-none{background:transparent;border:1px dashed var(--none);color:var(--muted)}
+  .conds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .cond{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--card)}
+  .cond .id{font:600 12px ui-monospace,monospace;color:var(--gain)}
+  .cond.opt .id{color:var(--open)}
+  .cond h4{margin:4px 0 4px;font:600 15px/1.3 ui-sans-serif,-apple-system,Inter,sans-serif}
+  .cond p{margin:0;font-size:12.5px;color:var(--muted)}
+  .against{counter-reset:a;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+  @media (max-width:760px){.against{grid-template-columns:1fr}}
+  .against li{counter-increment:a;padding-left:34px;position:relative;font-size:13.5px}
+  .against li::before{content:counter(a);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+    background:var(--harm-soft);color:var(--harm);font:600 11px/22px ui-monospace,monospace;text-align:center}
+  .against b{display:block;font-weight:600}
+  .against span{color:var(--muted)}
+  footer{border-top:1px solid var(--rule);padding-top:20px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Garden Initiative · G-01B · Agent C · 6 Dec 2026</div>
+  <h1>Can a frozen model develop through what it keeps outside itself?</h1>
+  <p class="lede">The literature shows <b>real, task-local improvement</b> from external memory, and it fails, or never measures, the things that would make that improvement <b>cumulative</b>: faster learning over time, transfer to new structure, retention, revision, and survival across models.</p>
+
+  <section>
+    <h2>Three things a memory can do</h2>
+    <div class="ladder">
+      <div class="rung"><div class="k">01 · CACHE</div><h3>Recall a near-duplicate</h3><p>Outputs copy retrieved inputs (r ≈ 1 at high similarity). Gains rise with task similarity (r = 0.72).</p><span class="tag t-yes">widely shown</span></div>
+      <div class="rung"><div class="k">02 · COMPRESS</div><h3>Fit history into a window</h3><p>Best memory gain over a memory-free model: +14.5 at 16K tokens, +8.5 at 128K. It shrinks as windows grow.</p><span class="tag t-yes">shown</span></div>
+      <div class="rung"><div class="k">03 · DEVELOP</div><h3>Change how it learns</h3><p>Steeper learning on new task families, structural transfer, retention, propagating revision, and causal attribution, all together.</p><span class="tag t-no">not yet shown</span></div>
+    </div>
+  </section>
+
+  <section class="grid g2">
+    <div class="card">
+      <h2>Where external memory helps</h2>
+      <svg viewBox="0 0 640 330" width="100%" role="img" aria-label="Dot plot of success rates without and with memory for six results">
+        <g transform="translate(222,18)">
+          <line class="axis" x1="0" y1="0" x2="0" y2="282"/>
+          <g class="sub">
+            <text x="0" y="300" text-anchor="middle">0</text><text x="90" y="300" text-anchor="middle">25</text>
+            <text x="180" y="300" text-anchor="middle">50</text><text x="270" y="300" text-anchor="middle">75</text><text x="360" y="300" text-anchor="middle">100%</text>
+          </g>
+          <g stroke="var(--rule)" stroke-dasharray="2 4"><line x1="90" y1="0" x2="90" y2="282"/><line x1="180" y1="0" x2="180" y2="282"/><line x1="270" y1="0" x2="270" y2="282"/><line x1="360" y1="0" x2="360" y2="282"/></g>
+          <!-- rows: y = 22 + i*47 ; x = v*3.6 -->
+          <g>
+            <text class="lbl" x="-12" y="22" text-anchor="end" dy="4">ALFWorld · traj. bootstrap</text>
+            <line x1="262.8" y1="22" x2="334.8" y2="22" stroke="var(--gain)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="262.8" cy="22" r="5" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="334.8" cy="22" r="6" fill="var(--gain)"/>
+            <text class="num" x="342" y="10" fill="var(--gain)">73→93</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="69" text-anchor="end" dy="4">Evo-Memory multi-turn · ReMem</text>
+            <line x1="86.4" y1="69" x2="280.8" y2="69" stroke="var(--gain)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="86.4" cy="69" r="5" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="280.8" cy="69" r="6" fill="var(--gain)"/>
+            <text class="num" x="290" y="73" fill="var(--gain)">24→78</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="116" text-anchor="end" dy="4">SWE-bench V · Darwin Gödel</text>
+            <line x1="72" y1="116" x2="180" y2="116" stroke="var(--gain)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="72" cy="116" r="5" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="180" cy="116" r="6" fill="var(--gain)"/>
+            <text class="num" x="190" y="120" fill="var(--gain)">20→50</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="163" text-anchor="end" dy="4">WebArena · ReasoningBank</text>
+            <line x1="145.8" y1="163" x2="175.7" y2="163" stroke="var(--gain)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="145.8" cy="163" r="5" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="175.7" cy="163" r="6" fill="var(--gain)"/>
+            <text class="num" x="186" y="167" fill="var(--gain)">40.5→48.8</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="210" text-anchor="end" dy="4">Evo-Memory single-turn · ReMem</text>
+            <line x1="194.4" y1="210" x2="208.8" y2="210" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="194.4" cy="210" r="5" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="208.8" cy="210" r="6" fill="var(--muted)"/>
+            <text class="num" x="218" y="214" fill="var(--muted)">54→58</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="257" text-anchor="end" dy="4">Mind2Web cross-domain · RB</text>
+            <line x1="3.6" y1="257" x2="5.8" y2="257" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="3.6" cy="257" r="5" fill="var(--card)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="5.8" cy="257" r="6" fill="var(--muted)"/>
+            <text class="num" x="16" y="261" fill="var(--muted)">1.0→1.6</text>
+          </g>
+        </g>
+      </svg>
+      <div class="note">○ without memory &nbsp;● with. Large gains come in multi-step environments with repeated structure; small gains on diverse single-shot reasoning. ALFWorld figure read from the abstract only.</div>
+    </div>
+
+    <div class="card">
+      <h2>Where it hurts</h2>
+      <svg viewBox="0 0 470 330" width="100%" role="img" aria-label="Bars showing points lost under naive memory">
+        <g transform="translate(180,18)">
+          <line class="axis" x1="0" y1="0" x2="0" y2="282"/>
+          <!-- scale: 1 pt = 10px , max 26 -->
+          <g>
+            <text class="lbl" x="-12" y="22" text-anchor="end" dy="4">Add-all writes</text>
+            <rect x="0" y="12" width="120.5" height="20" rx="4" fill="var(--harm)"/>
+            <text class="num" x="128" y="26" fill="var(--harm)">−12.1</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="69" text-anchor="end" dy="4">Cross-model read (2Wiki)</text>
+            <rect x="0" y="59" width="259" height="20" rx="4" fill="var(--harm)"/>
+            <text class="num" x="200" y="51" fill="var(--harm)">−25.9 F1</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="116" text-anchor="end" dy="4">Full-history memory</text>
+            <rect x="0" y="106" width="90" height="20" rx="4" fill="var(--harm)"/>
+            <text class="num" x="98" y="120" fill="var(--harm)">−9</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="163" text-anchor="end" dy="4">Context rewrite collapse</text>
+            <rect x="0" y="153" width="66" height="20" rx="4" fill="var(--harm)"/>
+            <text class="num" x="74" y="167" fill="var(--harm)">−6.6 vs none</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="210" text-anchor="end" dy="4">Self-correct, no signal</text>
+            <rect x="0" y="200" width="65" height="20" rx="4" fill="var(--harm)"/>
+            <text class="num" x="73" y="214" fill="var(--harm)">−6.5</text>
+          </g>
+          <g>
+            <text class="lbl" x="-12" y="257" text-anchor="end" dy="4">Stronger model's memory</text>
+            <rect x="0" y="247" width="21" height="20" rx="4" fill="var(--harm)"/>
+            <text class="num" x="29" y="261" fill="var(--harm)">−2.1</text>
+          </g>
+        </g>
+      </svg>
+      <div class="note">Points lost against the matching baseline: Xiong et al. RegAgent; Rosetta same- vs cross-model; Evo-Memory Flash-Lite; ACE AppWorld; Huang et al. GPT-4 GSM8K, two rounds; MemCollab 7B with 32B memory.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The five marks of development, and what has been shown</h2>
+    <table>
+      <thead><tr><th style="width:26%">Criterion</th><th style="width:18%">Status</th><th>Best evidence</th></tr></thead>
+      <tbody>
+        <tr><td><b>D5 · Attribution</b><br><span class="note">gain vanishes when memory is removed</span></td><td><span class="pill p-dem">demonstrated</span></td><td>Ablations in Voyager, ReasoningBank, ACE, Evo-Memory. Rarely run against a token-matched long-context control, where memory often loses (TTL 44.5 vs 53.9).</td></tr>
+        <tr><td><b>D2 · Structural transfer</b><br><span class="note">new surface, same structure</span></td><td><span class="pill p-nar">narrow</span></td><td>Voyager in a new world; DGM agent from SWE-bench to Polyglot, 14.2% → 28.9%. Narrowly evolved skills: +14.9 train, −2.7 test.</td></tr>
+        <tr><td><b>D1 · Acceleration</b><br><span class="note">learning gets faster</span></td><td><span class="pill p-none">not measured</span></td><td>Only proxies: Voyager tech-tree speed-ups; sequence-order effects in Evo-Memory.</td></tr>
+        <tr><td><b>D3 · Retention</b><br><span class="note">old skills survive new learning</span></td><td><span class="pill p-fail">fails by default</span></td><td>Frozen agents forget through memory alone (83.9% → 81.6%); evidence-gating recovers most of it.</td></tr>
+        <tr><td><b>D4 · Revision</b><br><span class="note">a change propagates</span></td><td><span class="pill p-fail">fails</span></td><td>Multi-hop conflict resolution: at most 7% for every memory system tested.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Candidate minimal conditions for cumulative development</h2>
+    <div class="conds">
+      <div class="cond"><div class="id">M1</div><h4>Persistent, writable state</h4><p>Read back without being asked.</p></div>
+      <div class="cond"><div class="id">M2</div><h4>Outcome-grounded credit</h4><p>Gates writes; strengthens and weakens. Strict gating +21.8; add-all −12.</p></div>
+      <div class="cond"><div class="id">M3</div><h4>Abstraction into procedures</h4><p>Schemas and skills, not episodes. Strategies beat raw trajectories.</p></div>
+      <div class="cond"><div class="id">M4</div><h4>Forgetting and revision</h4><p>Prune the unhelpful; protect the validated; revise at retrieval.</p></div>
+      <div class="cond"><div class="id">M5</div><h4>Bounded injection</h4><p>Bounded stores held for 5,000 tasks; a whole-store prompt collapsed.</p></div>
+      <div class="cond"><div class="id">M6</div><h4>Diverse experience</h4><p>Remove DGM's open-ended archive: 50.0% → 23.0%.</p></div>
+      <div class="cond opt"><div class="id">M7 · to cross models</div><h4>Model-neutral form</h4><p>Code and contrastive invariants travel; raw prose loses up to 25.9 F1.</p></div>
+      <div class="cond opt"><div class="id">? · open</div><h4>A graph</h4><p>Not shown necessary. Structure-augmented memories scored lowest on test-time learning.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The strongest case against</h2>
+    <ol class="against">
+      <li><b>The interpreter cannot change.</b><span>Memory selects among behaviours the frozen model can already produce in context.</span></li>
+      <li><b>A long context does as well.</b><span>Long-context models beat every memory agent on test-time learning.</span></li>
+      <li><b>No signal, no learning.</b><span>Without labels, self-correction made GPT-4 worse.</span></li>
+      <li><b>Errors compound.</b><span>Unfiltered writes propagate mistakes into future tasks.</span></li>
+      <li><b>Revision fails.</b><span>≤ 7% on multi-hop belief updates.</span></li>
+      <li><b>Gains erode.</b><span>New memories crowd out old competence.</span></li>
+      <li><b>It does not travel.</b><span>Memory reads worse in a model that did not write it.</span></li>
+      <li><b>Anyone can write it.</b><span>98.2% injection success through queries alone.</span></li>
+    </ol>
+    <p class="note" style="margin-top:18px">None of these refutes external learning. Each refutes a naive design, and each lines up with a missing condition above.</p>
+  </section>
+
+  <footer>Agent C (claude-opus-5-5), Claude Code cloud session. Sources and verification levels: bibliography.md. Full argument and tags: review.md.</footer>
+</div>
+</body>
+</html>
