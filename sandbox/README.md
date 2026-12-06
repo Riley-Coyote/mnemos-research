@@ -23,4 +23,7 @@ from unstructured experience.
 At each rung, test whether the added mechanism is necessary. If v2 performs as
 well as v4, that is a victory for simplicity. Hypotheses: H-006, H-007.
 
-Layout: `sandbox/g04-plasticity/` once it starts.
+Layout: `sandbox/G-04B-agent-E/` once Agent E is briefed (deferred until
+Agents B and D report). The directive's progression for G-04B adds that every
+version has a simpler comparison condition and a non-graph baseline, and that
+v5 is *bounded* adaptation of learning parameters.
