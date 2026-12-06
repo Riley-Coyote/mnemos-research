@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="E-001 pipeline: one snapshot per world, read many ways">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1210"/><stop offset="1" stop-color="#101a16"/></linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#b9c7bf" stroke-width="1.4"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#d9b56a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<text x="48" y="58" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="28" fill="#f1e4bf" text-anchor="start" font-weight="normal">E-001 · one snapshot, many readings</text>
+<text x="48" y="84" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#b9c7bf" text-anchor="start" font-weight="normal">Memory is built once per world and frozen. Conditions differ only in how the same records reach a frozen evaluator.</text>
+<rect x="48" y="118" width="216" height="150" rx="10" fill="#13201b" stroke="#8fcf9b" stroke-opacity="0.55"/>
+<text x="62" y="140" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8fcf9b" text-anchor="start" font-weight="normal">01</text>
+<text x="62" y="162" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">Seed</text>
+<text x="62" y="184" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">one string fixes the world,</text>
+<text x="62" y="202" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">its surface, streams, items</text>
+<text x="62" y="220" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">and every ablation</text>
+<rect x="290" y="118" width="216" height="150" rx="10" fill="#13201b" stroke="#8fcf9b" stroke-opacity="0.55"/>
+<text x="304" y="140" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8fcf9b" text-anchor="start" font-weight="normal">02</text>
+<text x="304" y="162" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">World</text>
+<text x="304" y="184" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">8 made-up objects, 2 kinds</text>
+<text x="304" y="202" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">4 operators: permutations</text>
+<text x="304" y="220" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">hidden gates and couplings</text>
+<rect x="532" y="118" width="216" height="150" rx="10" fill="#13201b" stroke="#8fcf9b" stroke-opacity="0.55"/>
+<text x="546" y="140" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8fcf9b" text-anchor="start" font-weight="normal">03</text>
+<text x="546" y="162" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">Experience</text>
+<text x="546" y="184" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">20 episodes × 6 steps</text>
+<text x="546" y="202" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">+ 20 practice items with</text>
+<text x="546" y="220" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">feedback · 2 orders per world</text>
+<rect x="774" y="118" width="216" height="150" rx="10" fill="#13201b" stroke="#8fcf9b" stroke-opacity="0.55"/>
+<text x="788" y="140" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8fcf9b" text-anchor="start" font-weight="normal">04</text>
+<text x="788" y="162" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">Build</text>
+<text x="788" y="184" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">frozen builder model writes</text>
+<text x="788" y="202" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">records in its own words;</text>
+<text x="788" y="220" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">the memory forms its links</text>
+<rect x="1016" y="118" width="216" height="150" rx="10" fill="#13201b" stroke="#d9b56a" stroke-opacity="0.55"/>
+<text x="1030" y="140" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#d9b56a" text-anchor="start" font-weight="normal">05</text>
+<text x="1030" y="162" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">Snapshot S</text>
+<text x="1030" y="184" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">records R + graph G</text>
+<text x="1030" y="202" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">(weights, labels, provenance)</text>
+<text x="1030" y="220" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">checksummed, then frozen</text>
+<path d="M268,193.0 L284,193.0" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<path d="M510,193.0 L526,193.0" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<path d="M752,193.0 L768,193.0" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<path d="M994,193.0 L1010,193.0" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<path d="M398.0,272 L398.0,570" stroke="#2c3b34" stroke-width="1.3" stroke-dasharray="4 4" fill="none"/>
+<text x="408.0" y="308" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal" font-style="italic">held-out items, never in experience</text>
+<text x="408.0" y="326" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8fcf9b" text-anchor="start" font-weight="normal">rep · near · far · plan · xfer · neg</text>
+<rect x="348" y="340" width="452" height="190" rx="12" fill="#13201b" stroke="#8fcf9b" stroke-opacity="0.5"/>
+<text x="364" y="370" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">E-001A · retrieval-mediated</text>
+<text x="364" y="390" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">the graph decides which records enter; records only are shown</text>
+<rect x="364" y="406" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="391.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C0</text>
+<text x="391.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">none</text>
+<rect x="425" y="406" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="452.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C1</text>
+<text x="452.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">raw</text>
+<rect x="486" y="406" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="513.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C2</text>
+<text x="513.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">vector</text>
+<rect x="547" y="406" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="574.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C3</text>
+<text x="574.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">rulebook</text>
+<rect x="608" y="406" width="54" height="38" rx="6" fill="#8fcf9b" fill-opacity="0.22" stroke="#8fcf9b" stroke-opacity="0.9"/>
+<text x="635.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#f1e4bf" text-anchor="middle" font-weight="bold">C4</text>
+<text x="635.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">intact</text>
+<rect x="669" y="406" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="696.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C5</text>
+<text x="696.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">flat</text>
+<rect x="730" y="406" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="757.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C6</text>
+<text x="757.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">rewired</text>
+<rect x="364" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="391.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C7</text>
+<text x="391.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">weights=</text>
+<rect x="425" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="452.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C8a</text>
+<text x="452.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">unlabeled</text>
+<rect x="486" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="513.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C8b</text>
+<text x="513.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">relabeled</text>
+<rect x="547" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="574.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C9</text>
+<text x="574.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">oracle sel.</text>
+<rect x="608" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="635.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C10</text>
+<text x="635.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">true rules</text>
+<rect x="669" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="696.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">C11</text>
+<text x="696.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">mismatch</text>
+<rect x="730" y="452" width="54" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#8fcf9b" stroke-opacity="0.35"/>
+<text x="757.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">SC</text>
+<text x="757.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">C0 × k</text>
+<rect x="820" y="340" width="412" height="190" rx="12" fill="#13201b" stroke="#d9b56a" stroke-opacity="0.5"/>
+<text x="836" y="370" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#eef3ee" text-anchor="start" font-weight="normal">E-001B · direct structural</text>
+<text x="836" y="390" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">identical records, order, budget; only the links shown vary</text>
+<rect x="836" y="406" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="870.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B0</text>
+<text x="870.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">absent</text>
+<rect x="912" y="406" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="946.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B1</text>
+<text x="946.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">padded</text>
+<rect x="988" y="406" width="68" height="38" rx="6" fill="#d9b56a" fill-opacity="0.22" stroke="#d9b56a" stroke-opacity="0.9"/>
+<text x="1022.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#f1e4bf" text-anchor="middle" font-weight="bold">B2</text>
+<text x="1022.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">accurate</text>
+<rect x="1064" y="406" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="1098.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B3</text>
+<text x="1098.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">shuffled</text>
+<rect x="1140" y="406" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="1174.0" y="422" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B3g</text>
+<text x="1174.0" y="436" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">rewired</text>
+<rect x="836" y="452" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="870.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B4</text>
+<text x="870.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">weights=</text>
+<rect x="912" y="452" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="946.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B5</text>
+<text x="946.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">unlabeled</text>
+<rect x="988" y="452" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="1022.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B6</text>
+<text x="1022.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">relabeled</text>
+<rect x="1064" y="452" width="68" height="38" rx="6" fill="#0b1210" fill-opacity="1" stroke="#d9b56a" stroke-opacity="0.35"/>
+<text x="1098.0" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#eef3ee" text-anchor="middle" font-weight="normal">B7</text>
+<text x="1098.0" y="482" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#b9c7bf" text-anchor="middle" font-weight="normal">oracle</text>
+<path d="M1084.0,272 Q1004.0,300 760,334" stroke="#d9b56a" stroke-width="1.3" fill="none" marker-end="url(#arrg)"/>
+<path d="M1124.0,272 L1086.0,334" stroke="#d9b56a" stroke-width="1.3" fill="none" marker-end="url(#arrg)"/>
+<rect x="48" y="580" width="1184" height="96" rx="12" fill="#0b1210" stroke="#2c3b34"/>
+<text x="72" y="618" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#f1e4bf" text-anchor="start" font-weight="normal">Evaluate</text>
+<text x="72" y="642" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">frozen model · one call per item · memory budget B · no tools</text>
+<path d="M438,628 L466,628" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<text x="478" y="618" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#f1e4bf" text-anchor="start" font-weight="normal">Score</text>
+<text x="478" y="642" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">the simulator runs every answer and plan</text>
+<path d="M818,628 L846,628" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<text x="858" y="618" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="17" fill="#f1e4bf" text-anchor="start" font-weight="normal">Analyse</text>
+<text x="858" y="642" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#b9c7bf" text-anchor="start" font-weight="normal">40 worlds are the units · 4 primary contrasts, Holm</text>
+<path d="M574.0,534 L574.0,574" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<path d="M1026.0,534 L1026.0,574" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+<path d="M398.0,570 L398.0,574" stroke="#b9c7bf" stroke-width="1.3" fill="none" marker-end="url(#arr)"/>
+</svg>

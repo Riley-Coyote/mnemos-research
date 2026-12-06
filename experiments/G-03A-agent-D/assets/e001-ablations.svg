@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="The graph ablations of E-001 drawn on one small graph">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1210"/><stop offset="1" stop-color="#101a16"/></linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#b9c7bf" stroke-width="1.4"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#d9b56a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1280" height="420" fill="url(#bg)"/>
+<text x="48" y="56" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="26" fill="#f1e4bf" text-anchor="start" font-weight="normal">Same records, different structure</text>
+<text x="48" y="82" font-family="-apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#b9c7bf" text-anchor="start" font-weight="normal">Each panel is the same seven records. Only the links change. Line width is weight; colour is the relation's label.</text>
+<rect x="54.0" y="110" width="185.33333333333334" height="280" rx="12" fill="#13201b" stroke="#d9b56a" stroke-opacity="0.6"/>
+<line x1="146.7" y1="160.0" x2="201.4" y2="186.4" stroke="#8fcf9b" stroke-width="4.58" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="146.7" y1="160.0" x2="177.0" y2="293.1" stroke="#d9b56a" stroke-width="2.48" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="201.4" y1="186.4" x2="214.9" y2="245.6" stroke="#8fcf9b" stroke-width="3.74" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="214.9" y1="245.6" x2="78.4" y2="245.6" stroke="#a9c5e8" stroke-width="2.06" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="177.0" y1="293.1" x2="116.3" y2="293.1" stroke="#d9b56a" stroke-width="4.16" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="116.3" y1="293.1" x2="91.9" y2="186.4" stroke="#a9c5e8" stroke-width="2.90" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="78.4" y1="245.6" x2="91.9" y2="186.4" stroke="#8fcf9b" stroke-width="3.32" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="201.4" y1="186.4" x2="116.3" y2="293.1" stroke="#d9b56a" stroke-width="2.27" stroke-opacity="0.85" stroke-linecap="round"/>
+<circle cx="146.7" cy="160.0" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="146.66666666666669" y="163.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n0</text>
+<circle cx="201.4" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="201.39487043942876" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n1</text>
+<circle cx="214.9" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="214.91162051939432" y="249.076465376942" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n2</text>
+<circle cx="177.0" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="177.03852840489577" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n3</text>
+<circle cx="116.3" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="116.29480492843763" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n4</text>
+<circle cx="78.4" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="78.42171281393904" y="249.07646537694202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n5</text>
+<circle cx="91.9" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="91.93846289390459" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n6</text>
+<text x="146.66666666666669" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#d9b56a" text-anchor="middle" font-weight="normal">C4 · B2</text>
+<text x="146.66666666666669" y="362" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#eef3ee" text-anchor="middle" font-weight="normal">intact</text>
+<rect x="251.33333333333334" y="110" width="185.33333333333334" height="280" rx="12" fill="#13201b" stroke="#2c3b34" stroke-opacity="1"/>
+<circle cx="344.0" cy="160.0" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="344.0" y="163.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n0</text>
+<circle cx="398.7" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="398.7282037727621" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n1</text>
+<circle cx="412.2" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="412.24495385272763" y="249.076465376942" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n2</text>
+<circle cx="374.4" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="374.3718617382291" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n3</text>
+<circle cx="313.6" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="313.6281382617709" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n4</text>
+<circle cx="275.8" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="275.75504614727237" y="249.07646537694202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n5</text>
+<circle cx="289.3" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="289.2717962272379" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n6</text>
+<text x="344.0" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8fcf9b" text-anchor="middle" font-weight="normal">C5</text>
+<text x="344.0" y="362" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#eef3ee" text-anchor="middle" font-weight="normal">flattened</text>
+<rect x="448.6666666666667" y="110" width="185.33333333333334" height="280" rx="12" fill="#13201b" stroke="#2c3b34" stroke-opacity="1"/>
+<line x1="541.3" y1="160.0" x2="486.6" y2="186.4" stroke="#8fcf9b" stroke-width="4.58" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="541.3" y1="160.0" x2="571.7" y2="293.1" stroke="#d9b56a" stroke-width="2.48" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="596.1" y1="186.4" x2="473.1" y2="245.6" stroke="#8fcf9b" stroke-width="3.74" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="609.6" y1="245.6" x2="486.6" y2="186.4" stroke="#a9c5e8" stroke-width="2.06" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="571.7" y1="293.1" x2="511.0" y2="293.1" stroke="#d9b56a" stroke-width="4.16" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="511.0" y1="293.1" x2="596.1" y2="186.4" stroke="#a9c5e8" stroke-width="2.90" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="473.1" y1="245.6" x2="511.0" y2="293.1" stroke="#8fcf9b" stroke-width="3.32" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="596.1" y1="186.4" x2="609.6" y2="245.6" stroke="#d9b56a" stroke-width="2.27" stroke-opacity="0.85" stroke-linecap="round"/>
+<circle cx="541.3" cy="160.0" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="541.3333333333334" y="163.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n0</text>
+<circle cx="596.1" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="596.0615371060954" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n1</text>
+<circle cx="609.6" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="609.5782871860611" y="249.076465376942" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n2</text>
+<circle cx="571.7" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="571.7051950715625" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n3</text>
+<circle cx="511.0" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="510.9614715951043" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n4</text>
+<circle cx="473.1" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="473.08837948060574" y="249.07646537694202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n5</text>
+<circle cx="486.6" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="486.6051295605713" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n6</text>
+<text x="541.3333333333334" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8fcf9b" text-anchor="middle" font-weight="normal">C6 · B3g</text>
+<text x="541.3333333333334" y="362" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#eef3ee" text-anchor="middle" font-weight="normal">degree-preserving rewired</text>
+<rect x="646.0" y="110" width="185.33333333333334" height="280" rx="12" fill="#13201b" stroke="#2c3b34" stroke-opacity="1"/>
+<line x1="738.7" y1="160.0" x2="793.4" y2="186.4" stroke="#8fcf9b" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="738.7" y1="160.0" x2="769.0" y2="293.1" stroke="#d9b56a" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="793.4" y1="186.4" x2="806.9" y2="245.6" stroke="#8fcf9b" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="806.9" y1="245.6" x2="670.4" y2="245.6" stroke="#a9c5e8" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="769.0" y1="293.1" x2="708.3" y2="293.1" stroke="#d9b56a" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="708.3" y1="293.1" x2="683.9" y2="186.4" stroke="#a9c5e8" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="670.4" y1="245.6" x2="683.9" y2="186.4" stroke="#8fcf9b" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="793.4" y1="186.4" x2="708.3" y2="293.1" stroke="#d9b56a" stroke-width="3.19" stroke-opacity="0.85" stroke-linecap="round"/>
+<circle cx="738.7" cy="160.0" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="738.6666666666666" y="163.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n0</text>
+<circle cx="793.4" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="793.3948704394287" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n1</text>
+<circle cx="806.9" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="806.9116205193943" y="249.076465376942" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n2</text>
+<circle cx="769.0" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="769.0385284048957" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n3</text>
+<circle cx="708.3" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="708.2948049284375" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n4</text>
+<circle cx="670.4" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="670.4217128139389" y="249.07646537694202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n5</text>
+<circle cx="683.9" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="683.9384628939046" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n6</text>
+<text x="738.6666666666666" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8fcf9b" text-anchor="middle" font-weight="normal">C7 · B4</text>
+<text x="738.6666666666666" y="362" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#eef3ee" text-anchor="middle" font-weight="normal">standardized weights</text>
+<rect x="843.3333333333334" y="110" width="185.33333333333334" height="280" rx="12" fill="#13201b" stroke="#2c3b34" stroke-opacity="1"/>
+<line x1="936.0" y1="160.0" x2="990.7" y2="186.4" stroke="#b9c7bf" stroke-width="4.58" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="936.0" y1="160.0" x2="966.4" y2="293.1" stroke="#b9c7bf" stroke-width="2.48" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="990.7" y1="186.4" x2="1004.2" y2="245.6" stroke="#b9c7bf" stroke-width="3.74" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1004.2" y1="245.6" x2="867.8" y2="245.6" stroke="#b9c7bf" stroke-width="2.06" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="966.4" y1="293.1" x2="905.6" y2="293.1" stroke="#b9c7bf" stroke-width="4.16" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="905.6" y1="293.1" x2="881.3" y2="186.4" stroke="#b9c7bf" stroke-width="2.90" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="867.8" y1="245.6" x2="881.3" y2="186.4" stroke="#b9c7bf" stroke-width="3.32" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="990.7" y1="186.4" x2="905.6" y2="293.1" stroke="#b9c7bf" stroke-width="2.27" stroke-opacity="0.85" stroke-linecap="round"/>
+<circle cx="936.0" cy="160.0" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="936.0" y="163.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n0</text>
+<circle cx="990.7" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="990.7282037727621" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n1</text>
+<circle cx="1004.2" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1004.2449538527277" y="249.076465376942" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n2</text>
+<circle cx="966.4" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="966.3718617382291" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n3</text>
+<circle cx="905.6" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="905.6281382617709" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n4</text>
+<circle cx="867.8" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="867.7550461472723" y="249.07646537694202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n5</text>
+<circle cx="881.3" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="881.2717962272379" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n6</text>
+<text x="936.0" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8fcf9b" text-anchor="middle" font-weight="normal">C8a · B5</text>
+<text x="936.0" y="362" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#eef3ee" text-anchor="middle" font-weight="normal">labels removed</text>
+<rect x="1040.6666666666667" y="110" width="185.33333333333334" height="280" rx="12" fill="#13201b" stroke="#2c3b34" stroke-opacity="1"/>
+<line x1="1133.3" y1="160.0" x2="1188.1" y2="186.4" stroke="#8fcf9b" stroke-width="4.58" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1133.3" y1="160.0" x2="1163.7" y2="293.1" stroke="#a9c5e8" stroke-width="2.48" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1188.1" y1="186.4" x2="1201.6" y2="245.6" stroke="#d9b56a" stroke-width="3.74" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1201.6" y1="245.6" x2="1065.1" y2="245.6" stroke="#8fcf9b" stroke-width="2.06" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1163.7" y1="293.1" x2="1103.0" y2="293.1" stroke="#d9b56a" stroke-width="4.16" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1103.0" y1="293.1" x2="1078.6" y2="186.4" stroke="#8fcf9b" stroke-width="2.90" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1065.1" y1="245.6" x2="1078.6" y2="186.4" stroke="#d9b56a" stroke-width="3.32" stroke-opacity="0.85" stroke-linecap="round"/>
+<line x1="1188.1" y1="186.4" x2="1103.0" y2="293.1" stroke="#a9c5e8" stroke-width="2.27" stroke-opacity="0.85" stroke-linecap="round"/>
+<circle cx="1133.3" cy="160.0" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1133.3333333333335" y="163.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n0</text>
+<circle cx="1188.1" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1188.0615371060956" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n1</text>
+<circle cx="1201.6" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1201.578287186061" y="249.076465376942" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n2</text>
+<circle cx="1163.7" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1163.7051950715625" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n3</text>
+<circle cx="1103.0" cy="293.1" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1102.9614715951045" y="296.56782075316937" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n4</text>
+<circle cx="1065.1" cy="245.6" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1065.088379480606" y="249.07646537694202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n5</text>
+<circle cx="1078.6" cy="186.4" r="9" fill="#0b1210" stroke="#f1e4bf" stroke-width="1.4"/>
+<text x="1078.6051295605714" y="189.85571386988866" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.5" fill="#f1e4bf" text-anchor="middle" font-weight="normal">n6</text>
+<text x="1133.3333333333335" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8fcf9b" text-anchor="middle" font-weight="normal">C8b · B6</text>
+<text x="1133.3333333333335" y="362" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#eef3ee" text-anchor="middle" font-weight="normal">labels permuted</text>
+</svg>
