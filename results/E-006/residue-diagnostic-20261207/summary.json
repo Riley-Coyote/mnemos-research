@@ -1,0 +1,280 @@
+{
+  "author": "ChatGPT",
+  "model": "gpt-6.2",
+  "harness": "ChatGPT",
+  "date": "2026-12-07",
+  "blind": "no",
+  "protocol_commit": "63d7f4b57d8fd8d8b04719a46fe53a71a63d171a",
+  "code_commit": "4e72d3e9e5cda7765205d3459a1bfdb01ca05d1d",
+  "model_calls": 0,
+  "cost_usd": 0,
+  "random_seed": null,
+  "summary": {
+    "compatible": {
+      "worlds": 96,
+      "raw_bytes": 431,
+      "compiled_bytes": 43,
+      "schema_bytes": 33,
+      "composition": {
+        "full": 1,
+        "compiled": 1,
+        "cold_expected": 0.2
+      },
+      "arms": {
+        "cold": {
+          "mean_first": 3,
+          "wrong_fraction": 0,
+          "zero_predictions": 0,
+          "mean_nll_per_world": 3.1780538303479484,
+          "fallback_fraction": 0,
+          "truth": [
+            0.04166666666666662,
+            0.16666666666666644,
+            0.5,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25000000000000006,
+            0.4666666666666679,
+            0.7000000000000012,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25000000000000006,
+            0.33333333333333287,
+            0.5,
+            1,
+            1
+          ]
+        },
+        "hard": {
+          "mean_first": 1,
+          "wrong_fraction": 0,
+          "zero_predictions": 0,
+          "mean_nll_per_world": 1.3862943611198917,
+          "fallback_fraction": 0,
+          "truth": [
+            0.25,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "soft": {
+          "mean_first": 2,
+          "wrong_fraction": 0,
+          "zero_predictions": 0,
+          "mean_nll_per_world": 1.491654876777716,
+          "fallback_fraction": 0,
+          "truth": [
+            0.22500000000000017,
+            0.9000000000000007,
+            0.9782608695652183,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25,
+            0.936000000000002,
+            0.9869565217391311,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25,
+            0.9200000000000014,
+            0.9782608695652183,
+            1,
+            1
+          ]
+        },
+        "source_replay": {
+          "mean_first": 1,
+          "wrong_fraction": 0,
+          "zero_predictions": 0,
+          "mean_nll_per_world": 1.3862943611198917,
+          "fallback_fraction": 0,
+          "truth": [
+            0.25,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "shifted": {
+      "worlds": 480,
+      "raw_bytes": 431,
+      "compiled_bytes": 43,
+      "schema_bytes": 33,
+      "composition": {
+        "full": 1,
+        "compiled": 1,
+        "cold_expected": 0.2
+      },
+      "arms": {
+        "cold": {
+          "mean_first": 3,
+          "wrong_fraction": 0,
+          "zero_predictions": 0,
+          "mean_nll_per_world": 3.1780538303479116,
+          "fallback_fraction": 0,
+          "truth": [
+            0.04166666666666671,
+            0.16666666666666685,
+            0.5,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25000000000000006,
+            0.4666666666666684,
+            0.6999999999999937,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25000000000000006,
+            0.3333333333333337,
+            0.5,
+            1,
+            1
+          ]
+        },
+        "hard": {
+          "mean_first": 3,
+          "wrong_fraction": 1,
+          "zero_predictions": 480,
+          "mean_nll_per_world": null,
+          "fallback_fraction": 1,
+          "truth": [
+            0,
+            0,
+            0.4,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25,
+            0.36000000000000226,
+            0.6399999999999952,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25,
+            0.2,
+            0.4,
+            1,
+            1
+          ]
+        },
+        "soft": {
+          "mean_first": 3,
+          "wrong_fraction": 0.2,
+          "zero_predictions": 0,
+          "mean_nll_per_world": 5.298317366548,
+          "fallback_fraction": 0,
+          "truth": [
+            0.004999999999999939,
+            0.019999999999999758,
+            0.4043478260869563,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25,
+            0.37279999999999747,
+            0.64260869565217,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25,
+            0.21600000000000164,
+            0.4043478260869563,
+            1,
+            1
+          ]
+        },
+        "source_replay": {
+          "mean_first": 3,
+          "wrong_fraction": 1,
+          "zero_predictions": 480,
+          "mean_nll_per_world": null,
+          "fallback_fraction": 1,
+          "truth": [
+            0,
+            0,
+            0.4,
+            1,
+            1,
+            1
+          ],
+          "all": [
+            0.25,
+            0.36000000000000226,
+            0.6399999999999952,
+            1,
+            1,
+            1
+          ],
+          "unseen": [
+            0.25,
+            0.2,
+            0.4,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}
